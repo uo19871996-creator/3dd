@@ -15,8 +15,11 @@ Rapor:
   3. Başlık kalıpları: soru, hizmet kalıbı ("ne zaman", "nasıl", "kimler"), rakam; kalıbı olan ve
      olmayanların medyan farkı
   4. Süre: kısa (<45 sn) ve uzun videoların medyanı (haber ve viral ayrı)
-  5. İzlenme oranı (YouTube Analytics API açıksa): videoların ortalama izlenme yüzdesi; türlere göre
-  6. Son 7 günün en iyi ve en zayıf 5 videosu
+  5. İlk saniye (YouTube Analytics): akışta görenlerin ne kadarı kaydırmadan kaldı ("engaged view" /
+     izlenme). Kanalın 3 Aralık verisinde izlenmeyi en çok belirleyen ölçü buydu.
+  6. Açılış A/B testi: `acilis-a` (ilk cümle bilgi) ve `acilis-b` (ilk cümle merak sorusu) etiketli videolar
+  7. İzlenme oranı: videoların ortalama izlenme yüzdesi ve tutma eğrisi
+  8. Son 7 günün en iyi ve en zayıf 5 videosu
 Yalnızca en az 24 saatlik videolar sayılır (yeni videolar henüz izlenme topluyor).
 """
 import json
@@ -49,26 +52,29 @@ def med(xs):
 
 
 def table(rows, title):
-    out = [f"\n## {title}\n", "| Tür | Video | Medyan izlenme | Beğeni/1k | Yorum/1k | İzlenme oranı | En iyi |",
-           "|---|---|---|---|---|---|---|"]
+    out = [f"\n## {title}\n", "| Tür | Video | Medyan izlenme | Kaydırmayan | Beğeni/1k | Yorum/1k | İzlenme oranı | En iyi |",
+           "|---|---|---|---|---|---|---|---|"]
     for name, vs in sorted(rows.items(), key=lambda kv: -med([v["views"] for v in kv[1]])):
         views = sum(v["views"] for v in vs) or 1
         ret = [v["oran"] for v in vs if v.get("oran") is not None]
+        kal = [v["kalma"] for v in vs if v.get("kalma") is not None]
         best = max(vs, key=lambda v: v["views"])
         out.append(f"| {name} | {len(vs)} | {med([v['views'] for v in vs]):.0f} | "
+                   f"{'%' + format(med(kal) * 100, '.0f') if kal else '-'} | "
                    f"{sum(v['likes'] for v in vs) / views * 1000:.1f} | {sum(v['comments'] for v in vs) / views * 1000:.2f} | "
                    f"{'%' + format(med(ret), '.0f') if ret else '-'} | {best['title'][:50]} ({best['views']}) |")
     return out
 
 
 def retention(token, ids, start):
-    """YouTube Analytics: video başına ortalama izlenme yüzdesi. API kapalıysa None."""
+    """YouTube Analytics: video başına {id: (ortalama izlenme yüzdesi, kaydırmayan oranı)}; kaydırmayan
+    oranı = engagedViews / views (akışta ilk saniyeleri geçenler). API kapalıysa None."""
     try:
         r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports",
                          headers={"Authorization": f"Bearer {token}"}, timeout=60,
                          params={"ids": "channel==MINE", "startDate": start,
                                  "endDate": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-                                 "metrics": "views,averageViewPercentage,averageViewDuration",
+                                 "metrics": "views,averageViewPercentage,averageViewDuration,engagedViews",
                                  "dimensions": "video", "filters": "video==" + ",".join(ids[:200]),
                                  "maxResults": 200, "sort": "-views"})
     except requests.RequestException:
@@ -76,7 +82,7 @@ def retention(token, ids, start):
     if r.status_code != 200:
         msg = r.json().get("error", {}).get("message", r.text[:120]) if r.headers.get("content-type", "").startswith("application/json") else r.text[:120]
         return None, msg.split(".")[0]
-    return {row[0]: row[2] for row in r.json().get("rows", [])}, None
+    return {row[0]: (row[2], row[4] / row[1] if row[1] else None) for row in r.json().get("rows", [])}, None
 
 
 def curve(token, vid, start):
@@ -106,7 +112,8 @@ def main():
         v["tur"] = tur(v)
     ret, why = retention(token, [v["id"] for v in vids], (now - timedelta(days=days + 1)).strftime("%Y-%m-%d"))
     for v in vids:
-        v["oran"] = ret.get(v["id"]) if ret else None
+        v["oran"], v["kalma"] = (ret or {}).get(v["id"], (None, None))
+        v["acilis"] = next((t[-1].upper() for t in v.get("tags", []) if t in ("acilis-a", "acilis-b")), None)
     L = [f"# İzlenme öğrenme raporu ({now.astimezone(timezone(timedelta(hours=3))).strftime('%Y-%m-%d %H:%M')}, son {days} gün, "
          f"{len(vids)} olgun video)",
          "", "Konu, başlık ve süre seçerken bu tabloyu esas al: üst sıradaki türlere öncelik ver, alttakileri yalnızca "
@@ -118,6 +125,38 @@ def main():
                 rows.setdefault(v["tur"], []).append(v)
         if rows:
             L += table(rows, title)
+    kv = [v for v in vids if v["kalma"] is not None]
+    if kv:
+        L.append("\n## İlk saniye: akışta kaydırmadan kalanlar\n")
+        L.append(f"- Medyan %{med([v['kalma'] for v in kv]) * 100:.0f} (n={len(kv)}): akışta videoyu görenlerin bu kadarı ilk "
+                 "saniyeleri geçti (YouTube \"engaged view\" / izlenme). Kanalın en güçlü ölçüsü: 3 Aralık'ta en az kaydırılan "
+                 "çeyrek medyan 1.092, en çok kaydırılan çeyrek 351 izlenme aldı. Hedef %50 ve üstü.")
+        for kind in ("haber", "viral"):
+            xs = sorted([v for v in kv if v["kind"] == kind], key=lambda v: v["kalma"])
+            if len(xs) >= 8:
+                q = len(xs) // 4
+                L.append(f"- {kind}: medyan %{med([v['kalma'] for v in xs]) * 100:.0f}; en az kaydırılan çeyrek "
+                         f"{med([v['views'] for v in xs[-q:]]):.0f} izlenme, en çok kaydırılan çeyrek {med([v['views'] for v in xs[:q]]):.0f}")
+        for v in sorted(kv, key=lambda v: -v["kalma"])[:3]:
+            L.append(f"  - en az kaydırılan: %{v['kalma'] * 100:.0f} · {v['views']} · {v['title'][:60]}")
+        for v in sorted(kv, key=lambda v: v["kalma"])[:3]:
+            L.append(f"  - en çok kaydırılan: %{v['kalma'] * 100:.0f} · {v['views']} · {v['title'][:60]}")
+        L.append("  Açılışı en az kaydırılanlara benzet: ilk karede ne görünüyor, ilk cümle ne diyor?")
+    ab = [v for v in vids if v["acilis"]]
+    L.append("\n## Açılış A/B testi\n")
+    if ab:
+        L.append("A = ilk cümle en çarpıcı bilgiyi doğrudan söyler; B = ilk cümle merak sorusu açar. Her tür ve "
+                 "varyantta en az 10 video olmadan kazanan ilan etme.")
+        for kind in ("haber", "viral"):
+            for var in ("A", "B"):
+                g = [v for v in ab if v["kind"] == kind and v["acilis"] == var]
+                if g:
+                    kal = [v["kalma"] for v in g if v["kalma"] is not None]
+                    ret = [v["oran"] for v in g if v["oran"] is not None]
+                    L.append(f"- {kind} {var}: n={len(g)}, medyan izlenme {med([v['views'] for v in g]):.0f}, kaydırmayan "
+                             f"{'%' + format(med(kal) * 100, '.0f') if kal else '-'}, izlenme oranı {'%' + format(med(ret), '.0f') if ret else '-'}")
+    else:
+        L.append("- Henüz `acilis-a` / `acilis-b` etiketli olgun video yok (test 3 Aralık'ta başladı).")
     L.append("\n## Başlık kalıpları (haber + viral)\n")
     for name, f in (("Soru işaretli başlık", lambda v: "?" in v["title"]),
                     ("Hizmet kalıbı (ne zaman, nasıl, kimler, hangi kanalda...)", lambda v: re.search(HIZMET, v["title"], re.I)),

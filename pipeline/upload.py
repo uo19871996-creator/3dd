@@ -137,6 +137,13 @@ def next_kind(counts, last):
     return "haber" if "haber" in tied else tied[0]
 
 
+def opening_variant(items):
+    """Açılış A/B testi (3 Aralık'tan beri): günün sıradaki videosu tek sıradaysa A, çiftse B.
+    A = ilk cümle en çarpıcı bilgiyi doğrudan söyler; B = ilk cümle cevabı videoda verilen bir merak
+    sorusu açar. Video `acilis-a` / `acilis-b` etiketiyle yüklenir; ogren.py ikisini karşılaştırır."""
+    return "A" if today_count(items) % 2 == 0 else "B"
+
+
 def clean_title(t):
     """Başlıktan #shorts'u çıkarır (açıklamada zaten var; başlıkta görünen 40-60 karakteri harcar)."""
     return " ".join(re.sub(r"#shorts\b", "", t, flags=re.I).split())[:100] or t.strip()[:100]
@@ -161,6 +168,8 @@ def upload(token, path, v, privacy):
         footer += " #viral"
     desc = desc[:4900 - len(footer) - 2] + "\n\n" + footer  # kesilirse dipnot (tür etiketi) korunur
     tags = list(dict.fromkeys(v.get("tags", []) + CONFIG.get("default_tags_viral" if viral else "default_tags", [])))
+    if str(v.get("acilis", "")).upper() in ("A", "B"):  # açılış A/B testi; etiket izleyiciye görünmez
+        tags = [f"acilis-{v['acilis'].lower()}"] + tags
     category = CONFIG.get("youtube_category_id_viral", "27") if viral else CONFIG.get("youtube_category_id", "25")
     body = {
         "snippet": {
@@ -305,6 +314,11 @@ def main():
             kind = None
         left = ", ".join(f"{k} {max(0, mix[k] - counts.get(k, 0))}" for k in mix)
         print(f"Sıradaki video türü: {kind or 'yok (bugünkü videolar tamam)'}  (kalan: {left})")
+        if kind:
+            ab = opening_variant(items)
+            print(f"Açılış (A/B testi): {ab} — " + ("ilk cümle en çarpıcı bilgiyi doğrudan söyler"
+                  if ab == "A" else "ilk cümle cevabı videoda verilen bir merak sorusu açar")
+                  + f'; senaryoya "acilis": "{ab}" yaz')
         return
     if "--belgeseller" in args:
         # Kanaldaki belgeseller ve durumları (yayında / gizli / zamanlanmış): sıradaki bölümü seçmek için

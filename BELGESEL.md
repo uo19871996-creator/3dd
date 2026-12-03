@@ -291,6 +291,12 @@ Kanal Shorts kanalı olarak tanındığı için yatay belgeseller neredeyse hiç
 bölüm 2-3 günde 1-21 izlenme). Her bölümden 30-50 saniyelik dikey bir tanıtım çıkar; izleyici oradan
 belgesele gider.
 
+**Karar kuralı (3 Aralık, kanal sahibinin onayı):** Bölüm 3 ("Haraç ve kurşunlama") tanıtımıyla
+birlikte çıkar. Belgesel yayına girdikten 7 gün sonra 100 izlenmenin altındaysa, pazartesi izlenme
+analizi seriyi 60 saniyelik dikey bölümlere (Shorts formatında, aynı güvenlik kurallarıyla) çevirmeyi
+önerir; geçiş kararı kanal sahibinindir. O zamana kadar format değişmez ve tanıtım her bölümde
+zorunludur.
+
 ```bash
 cd belgesel/projeler/SLUG
 python3 ../../tanitim.py --project . --lines A-B --hook "2-5 KELİMELİK KANCA" --series "YENİ NESİL SUÇ · BÖLÜM N"

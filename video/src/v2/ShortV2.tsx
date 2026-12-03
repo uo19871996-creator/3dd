@@ -23,6 +23,11 @@ import { Map3D } from "../three/Map3D";
 import { FONT, FPS, INK, MUTED, type ChartSpec, type Chunk, type Photo, type SceneV2, type ShortV2Props } from "./types";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+// İlk ~1,3 saniye: ekranda yalnızca net fotoğraf, tam ve büyük başlık ve altyazı. Kanal verisinde
+// (3 Aralık, 196 Short) akışta görenlerin yaklaşık 3'te 2'si ilk saniyelerde kaydırıyordu ve ilk kare
+// beyaz parlama, koyu filtre ve yarım yazılmış başlık yüzünden soluk görünüyordu. Üst bar, tarih,
+// foto atfı, koyu filtre ve gren bu süreden sonra gelir.
+const INTRO = 40;
 
 const useFonts = () => {
   const [handle] = useState(() => delayRender("fonts"));
@@ -97,7 +102,7 @@ const Background: React.FC<{ accent: string; icon: string }> = ({ accent, icon }
 
 const TopBar: React.FC<{ p: ShortV2Props; sceneIdx: number; sec: number }> = ({ p, sceneIdx, sec }) => {
   const frame = useCurrentFrame();
-  const enter = spring({ frame, fps: FPS, config: { damping: 200 } });
+  const enter = spring({ frame: frame - INTRO, fps: FPS, config: { damping: 200 } });
   return (
     <div
       style={{
@@ -193,9 +198,9 @@ const TitleBlock: React.FC<{ p: ShortV2Props }> = ({ p }) => {
   const shrink = spring({ frame: frame - firstEnd + 6, fps: FPS, config: { damping: 200 } });
   const sub = p.scenes.find((s) => s.subscribe);
   const hideForOutro = sub ? interpolate(frame, [sub.start * FPS, sub.start * FPS + 10], [1, 0], clamp) : 1;
-  const big = p.title.length > 60 ? 68 : p.title.length > 42 ? 78 : 96;
+  const big = p.title.length > 60 ? 80 : p.title.length > 42 ? 92 : 108;
   const size = interpolate(shrink, [0, 1], [big, 42]);
-  const top = interpolate(shrink, [0, 1], [740, 236]);
+  const top = interpolate(shrink, [0, 1], [700, 236]);
   const words = p.title.split(" ");
   // Açılış ikonu (fotoğrafsız açılışta) artık taşınan kartın ilk hali: Stage çizer.
   return (
@@ -208,6 +213,7 @@ const TitleBlock: React.FC<{ p: ShortV2Props }> = ({ p }) => {
             gap: 12,
             color: p.accent,
             border: `3px solid ${p.accent}`,
+            background: "rgba(4,7,15,0.55)",
             borderRadius: 100,
             padding: "8px 22px",
             fontWeight: 800,
@@ -216,7 +222,7 @@ const TitleBlock: React.FC<{ p: ShortV2Props }> = ({ p }) => {
             marginBottom: interpolate(shrink, [0, 1], [30, 0]),
             maxHeight: interpolate(shrink, [0, 1], [80, 0]),
             overflow: "hidden",
-            opacity: spring({ frame: frame + 8, fps: FPS, config: { damping: 200 } }) * (1 - shrink),
+            opacity: 1 - shrink,
           }}
         >
           <Icon name={p.categoryIcon} size={28} color={p.accent} strokeWidth={2.4} />
@@ -229,33 +235,24 @@ const TitleBlock: React.FC<{ p: ShortV2Props }> = ({ p }) => {
             fontSize: size,
             lineHeight: 1.08,
             letterSpacing: -1.5,
+            textShadow: "0 4px 22px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.6)",
             // küçük halde en fazla 2 satır
             maxHeight: shrink > 0.5 ? size * 1.08 * 2 + 4 : undefined,
             overflow: shrink > 0.5 ? "hidden" : undefined,
           }}
         >
-          {words.map((w, i) => {
-            const s = spring({ frame: frame + 8 - i * 1.5, fps: FPS, config: { damping: 15, mass: 0.6 } });
-            return (
-              <span
-                key={i}
-                style={{
-                  display: "inline-block",
-                  marginRight: "0.26em",
-                  opacity: Math.min(1, s * 1.4),
-                  transform: `translateY(${(1 - s) * 60}px) scale(${0.9 + 0.1 * s})`,
-                }}
-              >
-                {w}
-              </span>
-            );
-          })}
+          {/* ilk karede tam: akıştaki izleyici kaydırmadan önce başlığın tamamını okur */}
+          {words.map((w, i) => (
+            <span key={i} style={{ display: "inline-block", marginRight: "0.26em" }}>
+              {w}
+            </span>
+          ))}
         </div>
         <div
           style={{
             marginTop: interpolate(shrink, [0, 1], [30, 0]),
             height: 8 * (1 - shrink),
-            width: interpolate(spring({ frame: frame - 14, fps: FPS, config: { damping: 200 } }), [0, 1], [0, 220]),
+            width: 220,
             background: p.accent,
             borderRadius: 8,
           }}
@@ -309,16 +306,27 @@ const PhotoFill: React.FC<{
           transform: hook
             ? `scale(${1.08 + 0.1 * k})`
             : `scale(${1.04 + 0.1 * k}) translate(${-1.2 * k}%, ${-0.8 * k}%)`,
+          filter: hook ? "contrast(1.12) saturate(1.2) brightness(1.04)" : undefined,
         }}
       />
       {hook ? (
-        <AbsoluteFill
-          style={{
-            opacity: veil,
-            background:
-              "linear-gradient(180deg, rgba(4,7,15,0.55) 0%, rgba(4,7,15,0.35) 30%, rgba(4,7,15,0.75) 60%, rgba(4,7,15,0.92) 100%)",
-          }}
-        />
+        <>
+          {/* açık katman: üst yarı (fotoğrafın konusu) net, yalnızca başlığın ve altyazının arkası koyu */}
+          <AbsoluteFill
+            style={{
+              opacity: veil,
+              background:
+                "linear-gradient(180deg, rgba(4,7,15,0.3) 0%, rgba(4,7,15,0) 18%, rgba(4,7,15,0.08) 30%, rgba(4,7,15,0.55) 45%, rgba(4,7,15,0.62) 62%, rgba(4,7,15,0.85) 100%)",
+            }}
+          />
+          <AbsoluteFill
+            style={{
+              opacity: veil * interpolate(local, [INTRO, INTRO + 30], [0, 0.7], clamp),
+              background:
+                "linear-gradient(180deg, rgba(4,7,15,0.55) 0%, rgba(4,7,15,0.35) 30%, rgba(4,7,15,0.75) 60%, rgba(4,7,15,0.92) 100%)",
+            }}
+          />
+        </>
       ) : (
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(4,7,15,0) 45%, rgba(4,7,15,0.88) 100%)" }} />
       )}
@@ -340,7 +348,10 @@ const PhotoFill: React.FC<{
         </div>
       ) : null}
       {hook ? (
-        <Credit text={photo.credit} style={{ position: "absolute", left: 60, right: 60, top: 246, opacity: veil }} />
+        <Credit
+          text={photo.credit}
+          style={{ position: "absolute", left: 60, right: 60, top: 246, opacity: veil * interpolate(local, [INTRO, INTRO + 12], [0, 1], clamp) }}
+        />
       ) : (
         <Credit text={photo.credit} style={{ position: "absolute", left: 24, right: 24, bottom: 16 }} />
       )}
@@ -804,7 +815,7 @@ const Stage: React.FC<{ p: ShortV2Props }> = ({ p }) => {
   let alpha = 1;
   if (i === 0 && kinds[0] === "hookIcon") {
     // açılış ikonu yaylanarak belirir (eski IconBadge girişi)
-    const e = spring({ frame: frame - 2, fps: FPS, config: { damping: 11, mass: 0.7 } });
+    const e = spring({ frame: frame + 6, fps: FPS, config: { damping: 11, mass: 0.7 } }); // ilk karede görünür
     const sc = 0.6 + 0.4 * e;
     g = { ...g, x: g.x + (g.w * (1 - sc)) / 2, y: g.y + (g.h * (1 - sc)) / 2, w: g.w * sc, h: g.h * sc, r: g.r * sc };
     alpha = Math.min(1, e * 1.5);
@@ -951,7 +962,10 @@ const Grain: React.FC<{ amount?: number }> = ({ amount }) => {
   const tiles: [number, number][] = [];
   for (let y = 0; y < 5; y++) for (let x = 0; x < 4; x++) tiles.push([x, y]);
   return (
-    <AbsoluteFill style={{ pointerEvents: "none", overflow: "hidden", opacity: Math.min(1, amount / 0.25) }}>
+    <AbsoluteFill
+      style={{ pointerEvents: "none", overflow: "hidden",
+               opacity: Math.min(1, amount / 0.25) * interpolate(frame, [INTRO, INTRO + 20], [0, 1], clamp) }}
+    >
       <div style={{ position: "absolute", left: -ox, top: -oy, width: 4 * GRAIN_TILE, height: 5 * GRAIN_TILE }}>
         {tiles.map(([x, y]) => (
           <Img
@@ -1065,7 +1079,6 @@ export const ShortV2: React.FC<ShortV2Props> = (p) => {
   if (sceneIdx < 0) sceneIdx = sec < (p.scenes[0]?.start ?? 0) ? 0 : p.scenes.length - 1;
   const scene = p.scenes[sceneIdx];
   const chunk = scene?.chunks.find((c) => sec >= c.start && sec < (c.until ?? c.end));
-  const flash = interpolate(frame, [0, 5], [0.25, 0], clamp);
   const fadeOut = interpolate(frame, [durationInFrames - 8, durationInFrames], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ opacity: fadeOut }}>
@@ -1076,7 +1089,6 @@ export const ShortV2: React.FC<ShortV2Props> = (p) => {
       <TitleBlock p={p} />
       <HeadingRail p={p} />
       <Caption chunk={chunk} accent={p.accent} top={sceneIdx === 0 ? 1290 : 1225} />
-      <AbsoluteFill style={{ background: "#ffffff", opacity: flash, pointerEvents: "none" }} />
       <Grain amount={p.grain} />
       {p.audio ? <Audio src={staticFile(p.audio)} /> : null}
     </AbsoluteFill>

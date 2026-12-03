@@ -2,8 +2,12 @@
   "_aciklama": "Haber ve viral videolarını başlığa göre türlere ayıran kalıplar (ogren.py). Sıra önemli: ilk eşleşen tür alınır. Haftalık izlenme analizinde gerekirse güncellenir.",
   "haber": [
     [
+      "Etiketsiz eski viral (emojili başlık)",
+      "[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF]"
+    ],
+    [
       "Emekli, maaş, zam",
-      "[Ee]mekli|refah payı|asgari ücret|memur maaş|maaş zammı|ikramiye"
+      "[Ee]mekli|refah payı|asgari ücret|memur maaş|maaş zammı|ikramiye|Asgari ücret"
     ],
     [
       "Sınav, atama, okul takvimi",
@@ -11,35 +15,35 @@
     ],
     [
       "Spor",
-      "\\bmaç|Galatasaray|Fenerbahçe|Beşiktaş|Trabzonspor|Süper Lig|Arda Güler|Alperen|Şengün|Lukaku|Salah|Milli Takım|Milliler|milli maç|Milli maç|EURO 20|FIFA|UEFA|Şampiyonlar Ligi|Uluslar|hakem|teknik direktör|transfer|\\bgol|Kenan Yıldız|Ronaldinho|Emre Mor|Volkan Demirel|Okan Buruk|Belözoğlu|spor\\b|[0-9]-[0-9] "
+      "\\bmaç|Galatasaray|Fenerbahçe|Beşiktaş|Trabzonspor|Süper Lig|Arda Güler|Alperen|Şengün|Lukaku|Salah|Milli Takım|Milliler|milli maç|Milli maç|EURO 20|FIFA|UEFA|Şampiyonlar Ligi|Uluslar|hakem|teknik direktör|transfer|\\bgol|Kenan Yıldız|Ronaldinho|Emre Mor|Volkan Demirel|Okan Buruk|Belözoğlu|spor\\b|[0-9]-[0-9] |penaltı|kadrodan|kadroya|derbi|[Ff]utbol|basketbol|voleybol|\\bNBA\\b"
     ],
     [
       "Kaza, afet",
-      "helikopter|uçak düştü|şehit|battı|çarptı|deprem|\\bsel\\b|yangın|patlama|aslan alarmı|\\bkaza"
+      "helikopter|uçak düştü|şehit|battı|çarptı|deprem|\\bsel\\b|yangın|patlama|aslan alarmı|\\bkaza|İHA düştü|taştı|kaybol|kurtarıldı|AFAD|arama kurtarma"
     ],
     [
       "Hava uyarıları",
-      "lodos|sarı kod|turuncu kod|yağış|fırtına|kar uyarısı|Meteoroloji"
+      "lodos|sarı kod|turuncu kod|yağış|fırtına|kar uyarısı|Meteoroloji|[Hh]ava kaç|[Hh]ava durumu|derece"
     ],
     [
       "Savunma sanayii",
-      "KIZILELMA|ASELSAN|TUSAŞ|\\bKAAN\\b|ROKETSAN|Baykar|SİHA|savunma anlaşması|EJDERHA"
+      "KIZILELMA|ASELSAN|TUSAŞ|\\bKAAN\\b|ROKETSAN|Baykar|SİHA|savunma anlaşması|EJDERHA|İHA|F-35|F-16|Pentagon|[Ss]avunma"
     ],
     [
       "Cebini ilgilendiren kurallar",
-      "[Bb]enzin|[Mm]otorin|akaryakıt|[Kk]redi kartı|Bonus|[Dd]oğal gaz|harc|GSS|ehliyet|[Kk]ış lastiği|[Cc]eza\\b|[Cc]ezası|otopark|Efsane Cuma|ikinci ev|KOBİ|Yargıtay|elektrik|fatura|\\bkira"
+      "[Bb]enzin|[Mm]otorin|akaryakıt|[Kk]redi kartı|Bonus|[Dd]oğal gaz|harc|GSS|ehliyet|[Kk]ış lastiği|[Cc]eza\\b|[Cc]ezası|otopark|Efsane Cuma|ikinci ev|KOBİ|Yargıtay|elektrik|fatura|\\bkira|[Tt]apu"
     ],
     [
       "Ekonomi, altın, piyasa",
-      "[Aa]ltın|Cari açık|[Bb]orsa|büyüme|Konut|enflasyon|\\bfaiz|\\bdolar|\\bFon\\b|\\bfon\\b|TMSF|BDDK|TÜİK"
+      "[Aa]ltın|Cari açık|[Bb]orsa|büyüme|Konut|enflasyon|\\bfaiz|\\bdolar|\\bFon\\b|\\bfon\\b|TMSF|BDDK|TÜİK|iflas"
     ],
     [
       "İç siyaset ve yargı",
-      "Özgür Özel|YENİ Parti|AK Parti|CHP|MHP|\\bDEM\\b|Bahçeli|Erdoğan|İmamoğlu|[Kk]urultay|Valiler|TBMM|Sözcü|Altaylı|Can Atalay|AYM|istifa|\\bdava|tutuklandı|gözaltı|medyum"
+      "Özgür Özel|YENİ Parti|AK Parti|CHP|MHP|\\bDEM\\b|Bahçeli|Erdoğan|İmamoğlu|[Kk]urultay|Valiler|TBMM|Sözcü|Altaylı|Can Atalay|AYM|istifa|\\bdava|tutuklandı|gözaltı|medyum|tutukla|ev hapsi|soruşturma"
     ],
     [
       "Dünya, dış politika",
-      "Trump|Putin|Kerç|ABD|Schengen|Çin|COP31|Tim Cook|Katar|İran|İsrail|Gazze|Ukrayna|Rusya|\\bAB\\b|NATO|\\bBM\\b"
+      "Trump|Putin|Kerç|ABD|Schengen|Çin|COP31|Tim Cook|Katar|İran|İsrail|Gazze|Ukrayna|Rusya|\\bAB\\b|NATO|\\bBM\\b|\\bvize|[Vv]izesiz|pasaport"
     ],
     [
       "Teknoloji, bilim, oyun",
@@ -53,19 +57,23 @@
     ],
     [
       "Gündem bağlantılı viral",
-      "GTA|Avengers|Marvel|\\bfilm|\\bdizi\\b|\\bdizisi|\\boyun\\b|\\boyunu|Netflix|Doom"
+      "GTA|Avengers|Marvel|\\bfilm|\\bdizi\\b|\\bdizisi|\\boyun\\b|\\boyunu|Netflix|Doom|Silksong|Hollow Knight|Steam|PlayStation|Nintendo|Xbox|Star Wars|fragman|sinema|vizyon"
     ],
     [
       "Rekorlar (Dünyanın en...)",
-      "\\ben (büyük|küçük|derin|uzun|yaşlı|hızlı|yüksek|kısa|sıcak|soğuk|ağır|zehirli|tehlikeli)|rekor"
+      "\\b[Ee]n (büyük|küçük|derin|uzun|yaşlı|hızlı|yüksek|kısa|sıcak|soğuk|ağır|zehirli|tehlikeli|yağmurlu|güçlü|kurak|eski|kalabalık|pahalı|tuhaf|ücra)|rekor"
     ],
     [
       "Hayvanlar ve canlılar",
-      "köpekbalığı|\\bayı|kuş|hayvan|denizanası|karides|mantar|ağaç|balina|deve|böcek|yılan|kurbağa|ornitorenk|ahtapot"
+      "[Kk]öpekbalığı|\\b[Aa]yı|[Kk]uş|[Hh]ayvan|[Dd]enizanası|[Kk]arides|[Mm]antar|[Aa]ğaç|[Bb]alina|[Dd]eve|[Yy]ılan|[Kk]urbağa|[Oo]rnitorenk|[Aa]htapot|[Mm]aymun|[Bb]öce[kğ]|[Tt]imsah|[Kk]öpek\\b|[Kk]edi|[Aa]slan|[Kk]aplan"
+    ],
+    [
+      "Uzay ve gezegenler",
+      "NASA|[Aa]steroid|Mars\\b|Venüs|Jüpiter|Satürn|Olympus|[Gg]ezegen|[Uu]zay|[Gg]alaksi|[Kk]ara delik|[Mm]eteor"
     ],
     [
       "Ülkeler ve coğrafya",
-      "ülke|\\bada\\b|Grönland|Vatikan|Lihtenştayn|mağara|\\bdeniz|göl|çukur|şehir|şelale"
+      "ülke|\\bada\\b|Grönland|Vatikan|Lihtenştayn|mağara|\\bdeniz|göl|çukur|şehir|şelale|sınır|kasaba|\\bköy|Baarle"
     ],
     [
       "Neden? soruları",

@@ -37,6 +37,11 @@ videolar tamam" de ve bitir (`upload.py` de 10 videoda yüklemeyi kendisi atlar)
 açıklamasındaki `#viral` etiketinden sayılır; senaryoda `"type": "viral"` olan video bu etiketle
 yüklenir.
 
+`--today` ayrıca **açılış A/B testinin bu videodaki varyantını** söyler (`Açılış (A/B testi): A` ya da
+`B`; 3 Aralık'tan beri). Senaryodaki video nesnesine `"acilis": "A"` (ya da `"B"`) yaz ve ilk sahneyi
+5. adımdaki o varyanta göre kur; yükleme videoyu `acilis-a`/`acilis-b` etiketiyle yükler, pazartesi
+analizi ikisini karşılaştırır.
+
 `--recent` kanalın son ~50 videosudur (yaklaşık son 3 gün). Son 48 saatte işlenmiş bir konuyu
 (aynı olay ya da aynı kişi/kurumun aynı haberi; viralde aynı hayvan, ülke ya da bilgi) yalnızca
 önemli YENİ bir gelişme varsa ve yeni gelişmeyi anlatarak tekrar seç.
@@ -51,7 +56,10 @@ mkdir -p out && python3 pipeline/ogren.py > /dev/null && cat out/ogrenim.md
 
 Kanal sahibinin isteği: amaç yalnızca üretmek değil, **izletmek**. `out/ogrenim.md` son 21 günde
 hangi haber ve viral türlerinin, hangi başlık kalıplarının ve hangi sürenin daha çok izlendiğini
-kanalın kendi rakamlarıyla verir (izlenme oranı, Analytics açıksa). Konu türünü, başlığı ve süreyi
+kanalın kendi rakamlarıyla verir. **"Kaydırmayan" sütunu en önemli ölçüdür:** akışta videoyu
+görenlerin ne kadarının ilk saniyelerde kaydırmadan kaldığı. 3 Aralık'ta kanalın medyanı %33'tü ve
+hiçbir video 3.000 izlenmeyi geçmemişti: YouTube her Short'u önce küçük bir kitleye gösteriyor,
+kaydırma çoksa dağıtımı kesiyor. En az kaydırılan çeyrek medyan 1.092, en çok kaydırılan 351 izlendi. Konu türünü, başlığı ve süreyi
 bu rapora göre seç; aşağıdaki sabit listeler yalnızca rapor alınamazsa yedektir.
 
 Haber çalışması:
@@ -98,20 +106,27 @@ değerlendir, sonra web aramasıyla konuyu derinleştir ve doğrula. `viral.py` 
   Her video, kanal medyanının kaç katı izlendiğiyle sıralanır (yalnızca 24 saati dolanlar).
   Listenin dibindeki çok düşük videoları (onlarca izlenme) konu zayıflığı sayma: bunlar 11 Kasım'da
   aynı anda toplu yüklenenler ve eski düzende günün 11.+ yüklemeleri; YouTube onları dağıtmadı.
-  27 Kasım verisine göre (120 haber videosu; konu türüne göre medyan izlenme) güçlü adaylar
+  3 Aralık verisine göre (152 haber videosu; medyan izlenme ve kaydırmayan oranı) güçlü adaylar
   arasında bu sırayla öncelik ver:
-  1. **Emekli, maaş, zam** (medyan 1.420; "Erdoğan emekli aylığı için tarih verdi" 2.649).
-  2. **Büyük siyasi gelişmeler ve davalar, tanınan isimlerle** (1.020; en çok beğeni ve yorum:
-     Özgür Özel 1.881 izlenme, 51 beğeni).
-  3. **Sınav, atama, okul takvimi** (1.014; KPSS sonuçları 2.224 ve 1.655).
-  4. **Spor:** büyük kulüplerin maç sonuçları, milli takım, yıldız Türk sporcular (1.012;
-     Konyaspor-Beşiktaş 1.635, Alperen Şengün 1.361).
-  5. **Savunma sanayii** (1.012; etkileşimi en yüksek tür: KIZILELMA 47 beğeni, 4 yorum).
-  Orta: kaza ve afet (817), hava uyarıları (788), teknoloji ve bilim (652).
-  Geri planda kalsın: akaryakıt fiyatı, harç, kampanya gibi dar ya da sık tekrarlanan düzenlemeler
-  (406; benzin/motorin indirimleri 123-581), dış politika (378), piyasa ve büyüme verisi (315).
-  Bunları yalnızca çok geniş kitleyi doğrudan etkiliyorsa seç (ör. kredi kartı borcu 1.031,
-  köprü/tünel cezası 1.404).
+  1. **Spor:** büyük kulüplerin maç sonuçları, milli takım, yıldız Türk sporcular (medyan 1.010,
+     kaydırmayan %47; Lukaku %60, Alperen Şengün %58: kanalın en az kaydırılan videoları).
+  2. **Büyük siyasi gelişmeler ve davalar, tanınan isimlerle** (990, %44; en çok beğeni ve yorum:
+     Özgür Özel 1.884 izlenme).
+  3. **Emekli, maaş, asgari ücret** (1.360, %45; "Erdoğan emekli aylığı için tarih verdi" 2.650).
+  4. **Sınav ve atama, yalnızca geniş kitleli olanlar:** KPSS, YKS, LGS, ALES sonuç ve tarihleri,
+     binlerce kişilik atamalar (ör. 40 bin öğretmen ataması). Bunlar daha çok aramadan izleniyor
+     (kaydırmayan %28), bu yüzden başlıkta sınavın adı ve "sonuç", "tarih", "atama" açıkça geçsin.
+     Okul takvimi, tek kurumun küçük personel alımı, yönetmelik ayrıntısı gibi dar haberleri seçme.
+  5. **Savunma sanayii** (930; beğeni ve yorumu en yüksek tür: KIZILELMA).
+  Orta: kaza ve afet (868), hava uyarıları (841), teknoloji ve bilim (505); hepsinde kaydırma
+  çok (%24-36), yalnızca büyük ve geniş kitleyi ilgilendiren gelişmeyse seç.
+  **Seçme:** akaryakıt fiyatı, kampanya, indirim günleri (Efsane Cuma vb.), otopark, harç, tapu
+  ve benzeri dar ya da sık tekrarlanan düzenlemeler (cebini ilgilendiren kurallar: medyan 441,
+  kaydırmayan %25, iki haftadır en zayıf tür). İstisna: çok geniş kitleyi doğrudan ve ilk kez
+  etkileyen büyük bir karar (ör. tüm kredi kartı borçlularına yapılandırma, köprü/tünel cezası
+  1.476).
+  Geri planda kalsın: dış politika (436, %27) ve piyasa, altın, büyüme verisi (321, %28); yalnızca
+  Türkiye'yi doğrudan ilgilendiren çok büyük bir gelişmeyse.
   **Siyaset ve yargı haberleri günde en fazla 3:** `--recent` listesinde bugün bu türden 3 video
   varsa başka türden aday seç. Yine de önemli bir son dakika gelişmesini sırf türü yüzünden atlama;
   doğrulama, yayın yasağı ve tarafsızlık kuralları her zaman önce gelir; çeşitlilik kuralını koru.
@@ -180,8 +195,10 @@ varsa açılış ve başlık için onlardan da yararlan; yoksa aşağıdaki kura
   `#viral` koyar, günlük sayım buna bakar). `category`: DOĞA (hayvan, doğa), SEYAHAT (ülke, şehir,
   vize), İLGİNÇ (genel merak, rekor), VİRAL (sosyal medya gündemi); uygunsa BİLİM, TEKNOLOJİ, SPOR,
   DÜNYA. Ekranda marka yerine "İLGİNÇ" yazar, müzik kategoriye göre seçilir.
-  - `title` kalıpları: "Dünyanın en ...", "... neden ...?", "... biliyor muydun?", ters köşe
-    ("Hamamböceğini zombiye çeviren böcek"). Vaat videoda mutlaka verilir.
+  - `title` kalıpları: "Dünyanın en ..." ve rakam ("Tuzlu su timsahı: Dünyanın en güçlü ısırığı 1,7
+    ton"), ters köşe ("Hamamböceğini zombiye çeviren böcek"). Soru başlık viralde daha az izlendi
+    (3 Aralık: 461'e 621); "neden ...?" ve "biliyor muydun?" kalıplarını kullanma. Vaat videoda
+    mutlaka verilir.
   - İlk sahne ters köşeyi tek cümlede söyler (en fazla 12 kelime); sonraki her sahne rakamlı,
     somut, şaşırtıcı bir bilgi verir; en etkileyici bilgi sona yakın gelir.
   - Son sahne yorum yazdırır: 20-24 Kasım'da hiçbir viral video yorum almadı, genel sorular işe
@@ -191,16 +208,26 @@ varsa açılış ve başlık için onlardan da yararlan; yoksa aşağıdaki kura
   - `hashtags`: ilk ikisi konu, sonuncusu `ilginçbilgiler`. `description`'ın ilk cümlesinde
     anahtar kelimeler; `sources`: doğruladığın 2 güvenilir kaynak.
 - Shorts kuralı: izleyici ilk 1-3 saniyede kaydırıp geçerse video yayılmaz. Her şey bunun için:
-  - `title` (ilk karede ekranda duran yazı, ses kapalı da okunur): en fazla 50 karakter, açılışla
-    AYNI vaadi taşısın. Kalıplar: soru/açık döngü ("BDDK Başkanı neden istifa etti?"), rakam
-    ("17 can kaybı: 3 soruda Aliağa"), doğrudan uyarı ("Yarın vapura binecekseniz dikkat").
-  - İlk sahne (`heading` yok): TEK cümle, en fazla 12 kelime; `title` ile aynı merakı açar.
+  - `title` (ilk karede tam ve büyük duran yazı, ses kapalı da okunur; 3 Aralık'tan beri ilk karede
+    hazır gelir, kelime kelime yazılmaz): en fazla 50 karakter. Konuyu ve en çarpıcı bilgiyi düz ve
+    net söylesin: kim/ne + ne oldu + rakam ("Alperen Şengün 43 sayıyla Rockets tarihine geçti").
+    Soru ya da "ne zaman, nasıl" kalıbı zorunlu DEĞİL: 3 Aralık verisinde soru başlıklar daha az
+    izlendi (haber 908'e 934, viral 461'e 621). Soruyu yalnızca izleyicinin gerçekten aradığı bir
+    cevapsa kullan ("KPSS sonuçları açıklandı: Nasıl bakılır?").
+  - İlk sahne (`heading` yok): TEK cümle, en fazla 12 kelime, ilk kelimesi konunun kendisi.
+    **Açılış A/B testi (2. adımdaki varyant):**
+    - **A (bilgi):** ilk cümle en çarpıcı bilgiyi doğrudan söyler; rakam ya da isim ilk 5 kelimede.
+      "Emekliye ocakta yüzde on sekiz zam geliyor." / "Bu ahtapotun üç kalbi var."
+    - **B (merak):** ilk cümle cevabı videoda verilen bir soru ya da açık döngü kurar.
+      "Emekli ocakta ne kadar alacak? Rakam belli oldu." / "Bu ülkenin ordusu yok. Peki kim koruyor?"
+    Her iki varyantta: başlığı kelimesi kelimesine tekrar etme (başlık zaten ilk karede ekranda),
+    "Bakın", "Dikkat", "Son dakika" gibi dolgu girişler yok.
   - **İzlenme oranı eğrisi (YouTube Analytics, 27 Kasım; son 25 haber ve 10 viral):** izleyicinin
     tamamı ilk 4 saniyede kalıyor (açılış çalışıyor), ama açılış cümlesi bitip 2. sahneye geçilince
     kaçış başlıyor: 6. sn %86, 13. sn %65, 22. sn %49, son %11. Ortalama izlenme yüzdesi %48 ve
     %50'nin üstündeki videolar iki kat fazla izleniyor (1.046'ya 398). Bu yüzden:
-    - Açılış cümlesi başlığı TEKRAR ETMEZ ve konuyu kapatmaz; cevabı videonun sonunda verilen bir
-      soru ya da merak açar. Kötü: "Avrupa'nın ortasında ordusu olmayan bir ülke var: Lihtenştayn."
+    - Açılış cümlesi başlığı TEKRAR ETMEZ ve konuyu kapatmaz (varyant A'da da bir bilgi verir ama
+      asıl detay sonraki sahnelerde gelir). Kötü: "Avrupa'nın ortasında ordusu olmayan bir ülke var: Lihtenştayn."
       (başlıkla aynı; izleyici 5. sn'de her şeyi öğrenip gitti). İyi: "Bu ülkenin ordusu yok, ama
       kişi başı geliri Türkiye'nin on katı. Nasıl mı?"
     - 2. sahne ilk saniyesinde YENİ ve somut bir bilgi verir (rakam, isim, tarih); arka plan ve
@@ -213,11 +240,10 @@ varsa açılış ve başlık için onlardan da yararlan; yoksa aşağıdaki kura
   - Vaat edilen bilgi videoda mutlaka verilir (tık tuzağı yok; yanıltıcı açılış izlenmeyi düşürür).
 - **İzletme kuralları (kanal verisi, 27 Kasım; `out/ogrenim.md` farklı söylüyorsa onu uygula):**
   - Haberde kısa kazanır: 45 sn altı medyan 969, üstü 870 izlenme. Toplam 60-80 kelime.
-  - Haberde başlık soru ya da hizmet kalıbıysa daha çok izleniyor (soru 1.006 / 883; "ne zaman,
-    nasıl, kimler, hangi kanalda" 961 / 898): izleyicinin soracağı soruyu başlığa koy ve videoda
-    cevapla ("KPSS sonuçları açıklandı: Nasıl bakılır?" 2.224).
+  - Başlıkta soru ya da hizmet kalıbı zorunlu değil (3 Aralık: soru başlıklar daha az izlendi); düz
+    ve net başlık yeterli.
   - Viralde başlıkta rakam şart gibi: rakamlı 597, rakamsız 388.
-  - İlk cümle izleyiciye "bu seni nasıl etkiliyor"u ya da en çarpıcı rakamı söyler; arka plan sonra.
+  - İlk cümle 2. adımdaki A/B varyantına göre kurulur (yukarıda); arka plan sonra.
   - Viral videolar hiç yorum almıyor, haberler alıyor: viral kapanış sorusu tahmin ya da kişisel
     deneyim istesin ("Sence kaç yıl? Yaz.").
 - `scenes`: 4-5 sahne, toplam **60-80 kelime** (yaklaşık 25-32 saniye; kapanış otomatik eklenir). Kısa
