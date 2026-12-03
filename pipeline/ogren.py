@@ -17,7 +17,8 @@ Rapor:
   4. Süre: kısa (<45 sn) ve uzun videoların medyanı (haber ve viral ayrı)
   5. İlk saniye (YouTube Analytics): akışta görenlerin ne kadarı kaydırmadan kaldı ("engaged view" /
      izlenme). Kanalın 3 Aralık verisinde izlenmeyi en çok belirleyen ölçü buydu.
-  6. Açılış A/B testi: `acilis-a` (ilk cümle bilgi) ve `acilis-b` (ilk cümle merak sorusu) etiketli videolar
+  6. A/B testleri: açılış (`acilis-a` bilgi / `acilis-b` merak sorusu) ve kapanış (`kapanis-var` /
+     `kapanis-yok`) etiketli videolar; değişiklik öncesi/sonrası (`degisiklikler.json`, 7'şer gün)
   7. İzlenme oranı: videoların ortalama izlenme yüzdesi ve tutma eğrisi
   8. Son 7 günün en iyi ve en zayıf 5 videosu
 Yalnızca en az 24 saatlik videolar sayılır (yeni videolar henüz izlenme topluyor).
@@ -37,6 +38,9 @@ from upload import access_token  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 TURLER = json.loads((Path(__file__).resolve().parent / "turler.json").read_text(encoding="utf-8"))
+DEGISIKLIK = json.loads((Path(__file__).resolve().parent / "degisiklikler.json").read_text(encoding="utf-8"))["degisiklikler"]
+TESTLER = (("Açılış", "acilis", ("a", "b"), "a = ilk cümle en çarpıcı bilgi; b = ilk cümle merak sorusu"),
+           ("Kapanış", "kapanis", ("var", "yok"), "var = sonda \"abone ol\" kapanışı; yok = video son bilgiyle biter"))
 HIZMET = r"ne zaman|nasıl|hangi kanal|kimler|şartlar|nerede|ne kadar|kaç (TL|lira|gün)|İşte|sonuç"
 
 
@@ -113,7 +117,8 @@ def main():
     ret, why = retention(token, [v["id"] for v in vids], (now - timedelta(days=days + 1)).strftime("%Y-%m-%d"))
     for v in vids:
         v["oran"], v["kalma"] = (ret or {}).get(v["id"], (None, None))
-        v["acilis"] = next((t[-1].upper() for t in v.get("tags", []) if t in ("acilis-a", "acilis-b")), None)
+        for _, key, vals, _ in TESTLER:
+            v[key] = next((x for x in vals if f"{key}-{x}" in v.get("tags", [])), None)
     L = [f"# İzlenme öğrenme raporu ({now.astimezone(timezone(timedelta(hours=3))).strftime('%Y-%m-%d %H:%M')}, son {days} gün, "
          f"{len(vids)} olgun video)",
          "", "Konu, başlık ve süre seçerken bu tabloyu esas al: üst sıradaki türlere öncelik ver, alttakileri yalnızca "
@@ -142,21 +147,35 @@ def main():
         for v in sorted(kv, key=lambda v: v["kalma"])[:3]:
             L.append(f"  - en çok kaydırılan: %{v['kalma'] * 100:.0f} · {v['views']} · {v['title'][:60]}")
         L.append("  Açılışı en az kaydırılanlara benzet: ilk karede ne görünüyor, ilk cümle ne diyor?")
-    ab = [v for v in vids if v["acilis"]]
-    L.append("\n## Açılış A/B testi\n")
-    if ab:
-        L.append("A = ilk cümle en çarpıcı bilgiyi doğrudan söyler; B = ilk cümle merak sorusu açar. Her tür ve "
-                 "varyantta en az 10 video olmadan kazanan ilan etme.")
+    def satir(name, g):
+        kal = [v["kalma"] for v in g if v["kalma"] is not None]
+        ret = [v["oran"] for v in g if v["oran"] is not None]
+        return (f"- {name}: n={len(g)}, medyan izlenme {med([v['views'] for v in g]):.0f}, kaydırmayan "
+                f"{'%' + format(med(kal) * 100, '.0f') if kal else '-'}, izlenme oranı {'%' + format(med(ret), '.0f') if ret else '-'}")
+
+    L.append("\n## A/B testleri\n")
+    L.append("Her tür ve varyantta en az 10 olgun video olmadan kazanan ilan etme; fark %15'ten küçükse berabere say.")
+    for name, key, vals, desc in TESTLER:
+        ab = [v for v in vids if v[key]]
+        L.append(f"\n**{name}** ({desc})")
+        if not ab:
+            L.append(f"- Henüz `{key}-*` etiketli olgun video yok (test 3 Aralık'ta başladı).")
         for kind in ("haber", "viral"):
-            for var in ("A", "B"):
-                g = [v for v in ab if v["kind"] == kind and v["acilis"] == var]
+            for x in vals:
+                g = [v for v in ab if v["kind"] == kind and v[key] == x]
                 if g:
-                    kal = [v["kalma"] for v in g if v["kalma"] is not None]
-                    ret = [v["oran"] for v in g if v["oran"] is not None]
-                    L.append(f"- {kind} {var}: n={len(g)}, medyan izlenme {med([v['views'] for v in g]):.0f}, kaydırmayan "
-                             f"{'%' + format(med(kal) * 100, '.0f') if kal else '-'}, izlenme oranı {'%' + format(med(ret), '.0f') if ret else '-'}")
-    else:
-        L.append("- Henüz `acilis-a` / `acilis-b` etiketli olgun video yok (test 3 Aralık'ta başladı).")
+                    L.append(satir(f"{kind} {x}", g))
+    L.append("\n## Değişiklik öncesi ve sonrası (7'şer gün)\n")
+    for name, when in DEGISIKLIK:
+        t = datetime.fromisoformat(when.replace("Z", "+00:00"))
+        for kind in ("haber", "viral"):
+            pub = lambda v: datetime.fromisoformat(v["published"].replace("Z", "+00:00"))
+            before = [v for v in vids if v["kind"] == kind and t - timedelta(days=7) <= pub(v) < t]
+            after = [v for v in vids if v["kind"] == kind and t <= pub(v) < t + timedelta(days=7)]
+            if after:
+                L.append(f"{name} · {kind}:")
+                L.append("  " + satir("önce", before))
+                L.append("  " + satir("sonra", after))
     L.append("\n## Başlık kalıpları (haber + viral)\n")
     for name, f in (("Soru işaretli başlık", lambda v: "?" in v["title"]),
                     ("Hizmet kalıbı (ne zaman, nasıl, kimler, hangi kanalda...)", lambda v: re.search(HIZMET, v["title"], re.I)),

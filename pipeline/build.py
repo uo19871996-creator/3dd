@@ -366,7 +366,9 @@ def build_video(tts, day, n, total, v, out_dir):
     template = os.environ.get("GUNDEM_TEMPLATE") or CONFIG.get("template", "v1")
     script_scenes = list(v["scenes"])
     outro = (CONFIG.get("outro_text_viral") if v.get("type") == "viral" else None) or CONFIG.get("outro_text")
-    if template == "v2" and outro:  # her videonun sonunda "abone ol" kapanışı (viralde kendi cümlesi)
+    # her videonun sonunda "abone ol" kapanışı (viralde kendi cümlesi); kapanış A/B testinde
+    # "kapanis": false olan videoda yok (upload.py --today hangisi olduğunu söyler)
+    if template == "v2" and outro and v.get("kapanis", True) is not False:
         script_scenes.append({"heading": "", "text": outro,
                               "say": (CONFIG.get("outro_say") if outro == CONFIG.get("outro_text") else None) or outro,
                               "subscribe": True})
@@ -560,6 +562,24 @@ def build_video(tts, day, n, total, v, out_dir):
     return out
 
 
+# Kelime sınırı (kapanış hariç, ekrandaki metin): kanal verisinde (3 Aralık, 186 Short) haber 45 sn,
+# viral 40 sn altında daha çok izlendi (viral 35-40 sn medyan 715, 40-45 sn 370) ve ses ~1,8
+# kelime/sn okuyor. Sınır aşılırsa seslendirmeye (krediye) geçmeden durur.
+WORD_LIMIT = {"haber": 66, "viral": 58}
+
+
+def too_long(vids, only=None):
+    bad = []
+    for n, v in enumerate(vids, 1):
+        if only and n not in only:
+            continue
+        kind = "viral" if v.get("type") == "viral" else "haber"
+        words = sum(len(sc.get("text", "").split()) for sc in v.get("scenes", []))
+        if words > WORD_LIMIT[kind]:
+            bad.append(f"{v.get('slug', n)}: {words} kelime ({kind} sınırı {WORD_LIMIT[kind]})")
+    return bad
+
+
 def main():
     script = Path(sys.argv[1])
     only = None
@@ -582,8 +602,14 @@ def main():
                 return t
         raise RuntimeError("Hiçbir ses motoru açılamadı (önce: bash setup.sh)")
 
-    tts = next_tts()
     vids = data["videos"]
+    bad = [] if "--uzun" in sys.argv else too_long(vids, only)
+    if bad:
+        print("[dur] Senaryo uzun: " + "; ".join(bad) + ". Kanal verisinde kısa videolar daha çok izleniyor. "
+              "Dolgu ya da tekrar cümlesini sil (açılışa ve en çarpıcı bilgiye dokunma) ve aynı komutu tekrar "
+              "çalıştır; seslendirme kredisi harcanmadı.", flush=True)
+        sys.exit(2)
+    tts = next_tts()
     for n, v in enumerate(vids, 1):
         if only and n not in only:
             continue

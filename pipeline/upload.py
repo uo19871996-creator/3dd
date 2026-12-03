@@ -144,6 +144,14 @@ def opening_variant(items):
     return "A" if today_count(items) % 2 == 0 else "B"
 
 
+def outro_variant(items):
+    """Kapanış A/B testi (3 Aralık'tan beri): "abone ol" kapanışı var mı? Açılış testinden bağımsız olsun
+    diye günün sırasının ikili bölümüne bakar (0-1 var, 2-3 yok, 4-5 var...). Kanal verisinde izleyicinin
+    çoğu son 3 saniyede (kapanış) çıkıyor ve 196 videodan toplam 82 abone geldi; kapanışsız video hem
+    kısalır hem başa sarıp tekrar oynar. Video kapanis-var / kapanis-yok etiketiyle yüklenir."""
+    return "var" if (today_count(items) // 2) % 2 == 0 else "yok"
+
+
 def clean_title(t):
     """Başlıktan #shorts'u çıkarır (açıklamada zaten var; başlıkta görünen 40-60 karakteri harcar)."""
     return " ".join(re.sub(r"#shorts\b", "", t, flags=re.I).split())[:100] or t.strip()[:100]
@@ -170,6 +178,8 @@ def upload(token, path, v, privacy):
     tags = list(dict.fromkeys(v.get("tags", []) + CONFIG.get("default_tags_viral" if viral else "default_tags", [])))
     if str(v.get("acilis", "")).upper() in ("A", "B"):  # açılış A/B testi; etiket izleyiciye görünmez
         tags = [f"acilis-{v['acilis'].lower()}"] + tags
+    if "kapanis" in v:  # kapanış A/B testi
+        tags = ["kapanis-" + ("yok" if v["kapanis"] is False else "var")] + tags
     category = CONFIG.get("youtube_category_id_viral", "27") if viral else CONFIG.get("youtube_category_id", "25")
     body = {
         "snippet": {
@@ -319,6 +329,9 @@ def main():
             print(f"Açılış (A/B testi): {ab} — " + ("ilk cümle en çarpıcı bilgiyi doğrudan söyler"
                   if ab == "A" else "ilk cümle cevabı videoda verilen bir merak sorusu açar")
                   + f'; senaryoya "acilis": "{ab}" yaz')
+            kp = outro_variant(items)
+            print(f"Kapanış (A/B testi): {kp} — " + ('"abone ol" kapanışı eklenir; senaryoya "kapanis": true yaz'
+                  if kp == "var" else 'kapanış eklenmez, video son bilgiyle biter; senaryoya "kapanis": false yaz'))
         return
     if "--belgeseller" in args:
         # Kanaldaki belgeseller ve durumları (yayında / gizli / zamanlanmış): sıradaki bölümü seçmek için

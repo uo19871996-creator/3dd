@@ -40,7 +40,15 @@ yüklenir.
 `--today` ayrıca **açılış A/B testinin bu videodaki varyantını** söyler (`Açılış (A/B testi): A` ya da
 `B`; 3 Aralık'tan beri). Senaryodaki video nesnesine `"acilis": "A"` (ya da `"B"`) yaz ve ilk sahneyi
 5. adımdaki o varyanta göre kur; yükleme videoyu `acilis-a`/`acilis-b` etiketiyle yükler, pazartesi
-analizi ikisini karşılaştırır.
+analizi ikisini karşılaştırır. Neden: 27 Kasım'da haber açılışları merak sorusuna çevrildikten sonra
+haberde kaydırmadan kalanlar %43'ten %27'ye düştü (viralde değişmedi); test hangisinin doğru olduğunu
+ölçüyor.
+
+`--today` **kapanış A/B testinin varyantını** da söyler (`Kapanış (A/B testi): var` ya da `yok`).
+`var` ise video nesnesine `"kapanis": true`, `yok` ise `"kapanis": false` yaz. `false` olan videoya
+"abone ol" kapanışı eklenmez; video son sahneyle (soru) biter ve başa sarıp tekrar oynar. Neden:
+izlenme oranı eğrisinde izleyicinin çoğu son 3 saniyede (kapanışta) çıkıyor ve 186 videodan toplam
+82 abone geldi.
 
 `--recent` kanalın son ~50 videosudur (yaklaşık son 3 gün). Son 48 saatte işlenmiş bir konuyu
 (aynı olay ya da aynı kişi/kurumun aynı haberi; viralde aynı hayvan, ülke ya da bilgi) yalnızca
@@ -110,6 +118,10 @@ değerlendir, sonra web aramasıyla konuyu derinleştir ve doğrula. `viral.py` 
   arasında bu sırayla öncelik ver:
   1. **Spor:** büyük kulüplerin maç sonuçları, milli takım, yıldız Türk sporcular (medyan 1.010,
      kaydırmayan %47; Lukaku %60, Alperen Şengün %58: kanalın en az kaydırılan videoları).
+     Büyük maç günü (Galatasaray, Fenerbahçe, Beşiktaş, Trabzonspor'un Avrupa maçları, Milli Takım,
+     derbiler) sabah çalışmalarında "X–Y maçı ne zaman, saat kaçta, hangi kanalda?" videosu iyi
+     bir aday: "Galatasaray–Aston Villa maçı ne zaman, hangi kanalda?" kanalın en yüksek izlenme
+     oranını aldı (%139, akıştan 914 + aramadan 276).
   2. **Büyük siyasi gelişmeler ve davalar, tanınan isimlerle** (990, %44; en çok beğeni ve yorum:
      Özgür Özel 1.884 izlenme).
   3. **Emekli, maaş, asgari ücret** (1.360, %45; "Erdoğan emekli aylığı için tarih verdi" 2.650).
@@ -214,6 +226,11 @@ varsa açılış ve başlık için onlardan da yararlan; yoksa aşağıdaki kura
     Soru ya da "ne zaman, nasıl" kalıbı zorunlu DEĞİL: 3 Aralık verisinde soru başlıklar daha az
     izlendi (haber 908'e 934, viral 461'e 621). Soruyu yalnızca izleyicinin gerçekten aradığı bir
     cevapsa kullan ("KPSS sonuçları açıklandı: Nasıl bakılır?").
+  - **Aranan haberlerde** (sınav sonucu ve tarihi, atama kurası, maç saati ve kanalı, ödeme ve
+    başvuru tarihi, borç yapılandırması) `yt_title` insanların YouTube'da yazacağı aramanın kendisi
+    olsun, anahtar kelimeler başta: "KPSS Ortaöğretim sonuçları açıklandı: Nasıl bakılır?"
+    izlenmelerinin %94'ünü aramadan aldı (2.097), "Sağlık Bakanlığı atama kurası çekildi: Sonuç
+    nerede?" %60'ını. Bu videolar akışta az kaydırılmasa da aramadan günlerce izlenir.
   - İlk sahne (`heading` yok): TEK cümle, en fazla 12 kelime, ilk kelimesi konunun kendisi.
     **Açılış A/B testi (2. adımdaki varyant):**
     - **A (bilgi):** ilk cümle en çarpıcı bilgiyi doğrudan söyler; rakam ya da isim ilk 5 kelimede.
@@ -239,15 +256,19 @@ varsa açılış ve başlık için onlardan da yararlan; yoksa aşağıdaki kura
     Selamlama yok ("Merhaba", "Bugün sizlere..."), kanal adı yok, boş giriş yok.
   - Vaat edilen bilgi videoda mutlaka verilir (tık tuzağı yok; yanıltıcı açılış izlenmeyi düşürür).
 - **İzletme kuralları (kanal verisi, 27 Kasım; `out/ogrenim.md` farklı söylüyorsa onu uygula):**
-  - Haberde kısa kazanır: 45 sn altı medyan 969, üstü 870 izlenme. Toplam 60-80 kelime.
+  - Kısa kazanır (3 Aralık, 186 Short): haber 35-45 sn medyan ~960 ve kaydırmayan %37-38, 45 sn üstü
+    ~880 ve %30-32; viral 35-40 sn 715, 40-45 sn 370. Ses ~1,8 kelime/sn okuyor.
   - Başlıkta soru ya da hizmet kalıbı zorunlu değil (3 Aralık: soru başlıklar daha az izlendi); düz
     ve net başlık yeterli.
   - Viralde başlıkta rakam şart gibi: rakamlı 597, rakamsız 388.
   - İlk cümle 2. adımdaki A/B varyantına göre kurulur (yukarıda); arka plan sonra.
   - Viral videolar hiç yorum almıyor, haberler alıyor: viral kapanış sorusu tahmin ya da kişisel
     deneyim istesin ("Sence kaç yıl? Yaz.").
-- `scenes`: 4-5 sahne, toplam **60-80 kelime** (yaklaşık 25-32 saniye; kapanış otomatik eklenir). Kısa
-  video hem daha çok izleniyor hem izlenme yüzdesi yükseliyor; dolgu cümlesini sil.
+- `scenes`: 4-5 sahne; `text`'lerin toplamı **haberde en fazla 66, viralde en fazla 58 kelime**
+  (kapanış hariç; yaklaşık 35-38 sn video). `build.py` sınırı aşan senaryoda seslendirmeye geçmeden
+  `[dur] Senaryo uzun` diye durur: dolgu ya da tekrar cümlesini sil (açılışa ve en çarpıcı bilgiye
+  dokunma) ve aynı komutu tekrar çalıştır. Kısa video hem daha çok izleniyor hem izlenme yüzdesi
+  yükseliyor.
   - Diğer sahnelerde `heading` (en fazla 20 karakter) ve 1-2 kısa cümlelik `text`.
   - Her sahne YENİ bir bilgi verir; dolgu ve tekrar cümlesi yok. Videolar arasında aynı kalıp
     cümleleri tekrarlama ("Peki ne oldu?", "Detaylar şöyle" gibi her videoda aynı açılış/geçiş):
@@ -255,8 +276,9 @@ varsa açılış ve başlık için onlardan da yararlan; yoksa aşağıdaki kura
   - `stat` isteğe bağlı büyük rakam kartı: `value` en fazla 10 karakter, `label` kısa.
     Sayıyla başlayan değerler (`17+`, `%42`, `7,7 milyon`, `$79,99`) ekranda sayarak açılır.
   - Son sahne: konuyla ilgili TEK kısa soru, en fazla 8 kelime (ekranda "Yorumunu bekliyorum"
-    kartı çıkar). Kanal logolu "abone ol" kapanışı (2-3 sn) her videonun sonuna OTOMATİK eklenir
-    (`config.json` > `outro_text`); senaryoya ayrıca "abone ol / takipte kal" cümlesi yazma.
+    kartı çıkar). Kanal logolu "abone ol" kapanışı (2-3 sn) `"kapanis": false` olmayan videoların
+    sonuna OTOMATİK eklenir (`config.json` > `outro_text`); senaryoya ayrıca "abone ol / takipte kal"
+    cümlesi yazma.
 - `yt_title`: **en fazla 60 karakter**; konu (kişi/kurum/olay adı ve ne olduğu) **ilk 40
   karakterde**. Mobilde yalnızca ilk ~40 karakter görünür, masaüstü aramada 60'tan sonrası kesilir.
   `#shorts` YAZMA: açıklamada zaten var, başlıkta yer kaplar (yazılırsa yükleme betiği siler).

@@ -29,8 +29,8 @@
         },
         {
           "heading": "İlk durak",
-          "text": "Cook, 8 Kasım'da İstanbul'a geldi ve gezisine Kapalıçarşı'dan başladı. Çarşıda bir halıcıdan alışveriş yaptığı da basına yansıdı.",
-          "say": "Kuk, sekiz Kasım'da İstanbul'a geldi ve gezisine Kapalıçarşı'dan başladı. Çarşıda bir halıcıdan alışveriş yaptığı da basına yansıdı.",
+          "text": "Cook gezisine 8 Kasım'da Kapalıçarşı'dan başladı ve bir halıcıdan alışveriş yaptı.",
+          "say": "Kuk gezisine sekiz Kasım'da Kapalıçarşı'dan başladı ve bir halıcıdan alışveriş yaptı.",
           "icon": "map-pin",
           "photo": {
             "file": "File:Grand Bazaar, Istanbul 3.jpg"
@@ -42,8 +42,8 @@
         },
         {
           "heading": "Neden geldi?",
-          "text": "Cook, Türk moda markası Les Benjamins ile Apple'ın ortak etkinliğine katıldı. Bağdat Caddesi'ndeki Apple mağazasına da uğradı.",
-          "say": "Kuk, Türk moda markası Les Bencamins ile Epıl'ın ortak etkinliğine katıldı. Bağdat Caddesi'ndeki Epıl mağazasına da uğradı.",
+          "text": "Les Benjamins ile Apple'ın ortak etkinliğine katıldı, Bağdat Caddesi mağazasına uğradı.",
+          "say": "Les Bencamins ile Epıl'ın ortak etkinliğine katıldı, Bağdat Caddesi mağazasına uğradı.",
           "icon": "shirt",
           "points": [
             "Les Benjamins ile ortak etkinlik",
@@ -63,8 +63,8 @@
         },
         {
           "heading": "Artık CEO değil",
-          "text": "Bu arada Cook artık Apple'ın CEO'su değil. Eylül ayında koltuğu John Ternus'a devretti; şimdi yönetim kurulu başkanı.",
-          "say": "Bu arada Kuk artık Epıl'ın CEO'su değil. Eylül ayında koltuğu Con Ternıs'a devretti; şimdi yönetim kurulu başkanı.",
+          "text": "Cook artık CEO değil: Eylül'de koltuğu John Ternus'a devretti.",
+          "say": "Kuk artık CEO değil: Eylül'de koltuğu Con Ternıs'a devretti.",
           "icon": "briefcase",
           "points": [
             "Yeni CEO: John Ternus",
@@ -78,7 +78,8 @@
           "heading": "Senin yorumun?",
           "text": "Sence Apple Türkiye'ye yeni bir yatırım yapar mı? Yorumlara yaz."
         }
-      ]
+      ],
+      "acilis": "B"
     }
   ]
 }

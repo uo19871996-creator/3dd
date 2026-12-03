@@ -26,7 +26,7 @@
       ],
       "scenes": [
         {
-          "text": "Avrupa'nın ortasında, ordusu olmayan minik bir ülke var: Lihtenştayn.",
+          "text": "Bu ülkenin ordusu yok, ama dünyanın en zenginlerinden.",
           "icon": "castle",
           "photo": {
             "file": "File:Vaduz-Castle-Liechtenstein-May-2010.jpg"
@@ -43,7 +43,7 @@
         },
         {
           "heading": "Nerede?",
-          "text": "İsviçre ile Avusturya arasında. Denize ulaşmak için iki ülke geçmek gerekiyor; böyle bir diğer ülke Özbekistan.",
+          "text": "İsviçre ile Avusturya arasında; denize ulaşmak için iki ülke geçmek gerek.",
           "map": {
             "place": "Vaduz",
             "lat": 47.141,
@@ -59,14 +59,15 @@
         },
         {
           "heading": "Parası da yok",
-          "text": "Kendi parası yok; İsviçre frangı kullanıyor. Kişi başına gelirde dünyanın en zengin ülkeleri arasında.",
+          "text": "Kendi parası yok, İsviçre frangı kullanıyor; yine de dünyanın en zenginlerinden.",
           "icon": "coins"
         },
         {
           "heading": "Senin fikrin?",
-          "text": "Sence bu ülkede yaşamak nasıl olurdu?"
+          "text": "Burada yaşar mıydın? Evet ya da hayır yaz."
         }
-      ]
+      ],
+      "acilis": "A"
     }
   ]
 }
