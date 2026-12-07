@@ -99,6 +99,13 @@ değerlendir, sonra web aramasıyla konuyu derinleştir ve doğrula. `viral.py` 
 ### 4A. Haber çalışması
 
 - Son 24-48 saatin en çok konuşulan, kanalda henüz işlenmemiş konusunu seç; son dakika gelişmeler önceliklidir.
+- **Patlayan konuya aynı gün devam et (7 Aralık):** 4A'daki `stats.py` çıktısında son 48 saatte
+  yüklenmiş ve kanal medyanının 5 katını geçmiş (`5.0x` ve üstü; 24 saati dolmayanlar en alttaki
+  listede) bir video varsa, bu çalışma önce o konunun YENİ bir gelişmesine bak: resmi karar
+  açıklandı, başka il ya da ilçe, yeni rakam, ertesi günün durumu. Örnek: tatil videosu 25.095
+  izlenme aldı; ertesi sabahki "Vali Gül açıkladı" güncellemesi 16 saatte 1.715 (medyanın ~2 katı).
+  Aynı bilgiyi tekrar eden video yapma; yeni gelişme yoksa normal seçime dön. Aynı konudan günde en
+  fazla 3 devam videosu.
 - **Kar ve fırtına günlerinde "okullar tatil mi?" en büyük fırsat (7 Aralık verisi):** "İstanbul'da 7
   Aralık pazartesi okullar tatil mi? Kar alarmı" 24 saatte 24.588 izlenme ve 102 yorum aldı; kanalın
   önceki en iyi videosu 2.650'ydi ve hiçbir video 3.000'i geçmemişti. Milyonlarca veli ve öğrenci
@@ -143,6 +150,10 @@ değerlendir, sonra web aramasıyla konuyu derinleştir ve doğrula. `viral.py` 
   2. **Büyük siyasi gelişmeler ve davalar, tanınan isimlerle** (990, %44; en çok beğeni ve yorum:
      Özgür Özel 1.884 izlenme).
   3. **Emekli, maaş, asgari ücret** (1.360, %45; "Erdoğan emekli aylığı için tarih verdi" 2.650).
+     Yalnızca kesinleşmiş karar ve rakam: açıklanan zam oranı, ödeme tarihi, resmi açıklama.
+     Banka promosyon listeleri ve "ilk toplantı yapıldı, karar ne zaman?" gibi bekleme haberleri
+     seçme: 7 Aralık'ta "Emekli promosyonu Aralık 2026" 113, "Asgari ücret 2027: İlk toplantı" 174
+     izlendi.
   4. **Sınav ve atama, yalnızca geniş kitleli olanlar:** KPSS, YKS, LGS, ALES sonuç ve tarihleri,
      binlerce kişilik atamalar (ör. 40 bin öğretmen ataması). Bunlar daha çok aramadan izleniyor
      (kaydırmayan %28), bu yüzden başlıkta sınavın adı ve "sonuç", "tarih", "atama" açıkça geçsin.

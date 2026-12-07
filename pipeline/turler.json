@@ -7,7 +7,7 @@
     ],
     [
       "Okul tatili, kar ve kış",
-      "tatil mi|tatil edildi|okullar tatil|[Kk]ar tatili|[Kk]ar alarmı|[Kk]ar yağışı|[Kk]ar yağacak"
+      "tatil mi|tatil edildi|okullar tatil|[Kk]ar tatili|[Kk]ar alarmı|[Kk]ar yağışı|[Kk]ar yağacak|[Kk]ar ne zaman"
     ],
     [
       "Emekli, maaş, zam",
@@ -19,7 +19,7 @@
     ],
     [
       "Spor",
-      "\\bmaç|Galatasaray|Fenerbahçe|Beşiktaş|Trabzonspor|Süper Lig|Arda Güler|Alperen|Şengün|Lukaku|Salah|Milli Takım|Milliler|milli maç|Milli maç|EURO 20|FIFA|UEFA|Şampiyonlar Ligi|Uluslar|hakem|teknik direktör|transfer|\\bgol|Kenan Yıldız|Ronaldinho|Emre Mor|Volkan Demirel|Okan Buruk|Belözoğlu|spor\\b|[0-9]-[0-9] |penaltı|kadrodan|kadroya|derbi|[Ff]utbol|basketbol|voleybol|\\bNBA\\b"
+      "\\bmaç|Galatasaray|Fenerbahçe|Beşiktaş|Trabzonspor|Süper Lig|Arda Güler|Alperen|Şengün|Lukaku|Salah|Milli Takım|Milliler|milli maç|Milli maç|EURO 20|FIFA|UEFA|Şampiyonlar Ligi|Uluslar|hakem|teknik direktör|transfer|\\bgol|Kenan Yıldız|Ronaldinho|Emre Mor|Volkan Demirel|Okan Buruk|Belözoğlu|spor\\b|[0-9]-[0-9] |penaltı|kadrodan|kadroya|derbi|[Ff]utbol|basketbol|voleybol|\\bNBA\\b|kurası|\\bkura\\b|madalya|kırmızı kart|Süper Kupa|Türkiye Kupası|maç sonucu|EURO 20|Osimhen|Icardi|Torreira"
     ],
     [
       "Kaza, afet",
@@ -31,7 +31,7 @@
     ],
     [
       "Savunma sanayii",
-      "KIZILELMA|ASELSAN|TUSAŞ|\\bKAAN\\b|ROKETSAN|Baykar|SİHA|savunma anlaşması|EJDERHA|İHA|F-35|F-16|Pentagon|[Ss]avunma"
+      "KIZILELMA|ASELSAN|TUSAŞ|\\bKAAN\\b|ROKETSAN|Baykar|SİHA|savunma anlaşması|EJDERHA|İHA|F-35|F-16|Pentagon|[Ss]avunma|füze|SİPER|\\bTCG"
     ],
     [
       "Cebini ilgilendiren kurallar",
@@ -43,7 +43,7 @@
     ],
     [
       "İç siyaset ve yargı",
-      "Özgür Özel|YENİ Parti|AK Parti|CHP|MHP|\\bDEM\\b|Bahçeli|Erdoğan|İmamoğlu|[Kk]urultay|Valiler|TBMM|Sözcü|Altaylı|Can Atalay|AYM|istifa|\\bdava|tutuklandı|gözaltı|medyum|tutukla|ev hapsi|soruşturma"
+      "Özgür Özel|YENİ Parti|AK Parti|CHP|MHP|\\bDEM\\b|Bahçeli|Erdoğan|İmamoğlu|[Kk]urultay|Valiler|TBMM|Sözcü|Altaylı|Can Atalay|AYM|istifa|\\bdava|tutuklandı|gözaltı|medyum|tutukla|ev hapsi|soruşturma|tahliye|yürütmeyi durdurma|başkanvekili|[Ss]eçim"
     ],
     [
       "Dünya, dış politika",
@@ -61,7 +61,7 @@
     ],
     [
       "Gündem bağlantılı viral",
-      "GTA|Avengers|Marvel|\\bfilm|\\bdizi\\b|\\bdizisi|\\boyun\\b|\\boyunu|Netflix|Doom|Silksong|Hollow Knight|Steam|PlayStation|Nintendo|Xbox|Star Wars|fragman|sinema|vizyon"
+      "GTA|Avengers|Marvel|\\bfilm|\\bdizi\\b|\\bdizisi|\\boyun\\b|\\boyunu|Netflix|Doom|Silksong|Hollow Knight|Steam|PlayStation|Nintendo|Xbox|Star Wars|fragman|sinema|vizyon|Batman|Windows|iPhone"
     ],
     [
       "Rekorlar (Dünyanın en...)",
@@ -77,7 +77,7 @@
     ],
     [
       "Ülkeler ve coğrafya",
-      "ülke|\\bada\\b|Grönland|Vatikan|Lihtenştayn|mağara|\\bdeniz|göl|çukur|şehir|şelale|sınır|kasaba|\\bköy|Baarle"
+      "ülke|\\bada\\b|Grönland|Vatikan|Lihtenştayn|mağara|\\bdeniz|göl|çukur|şehir|şelale|sınır|kasaba|\\bköy|Baarle|UNESCO|[Kk]ültür mirası"
     ],
     [
       "Neden? soruları",
