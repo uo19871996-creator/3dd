@@ -103,7 +103,9 @@ def kind_of(snippet):
     """Videonun türü açıklamasındaki etiketten: #fragman (belgeselin dikey tanıtımı), #belgesel
     (haftalık yatay), #viral ya da haber."""
     desc = snippet.get("description", "").lower()
-    if "#fragman" in desc:
+    # Tanıtım, açıklamasındaki "Belgeselin tamamı:" bağlantısından tanınır; yalnızca #fragman yetmez:
+    # film fragmanı anlatan viraller de bu hashtag'i kullanıyor (5 Aralık, Spider-Verse 3).
+    if "belgeselin tamamı" in desc:
         return "fragman"
     return "belgesel" if "#belgesel" in desc else ("viral" if "#viral" in desc else "haber")
 
@@ -137,19 +139,29 @@ def next_kind(counts, last):
     return "haber" if "haber" in tied else tied[0]
 
 
-def opening_variant(items):
-    """Açılış A/B testi (3 Aralık'tan beri): günün sıradaki videosu tek sıradaysa A, çiftse B.
-    A = ilk cümle en çarpıcı bilgiyi doğrudan söyler; B = ilk cümle cevabı videoda verilen bir merak
-    sorusu açar. Video `acilis-a` / `acilis-b` etiketiyle yüklenir; ogren.py ikisini karşılaştırır."""
-    return "A" if today_count(items) % 2 == 0 else "B"
+def _ab_index(items, kind):
+    """A/B atama sırası: bugün bu türden kaç video yüklendi + günün sırası. Türe göre sayılır: günün tüm
+    videolarını sayınca viraller (günün 5., 7. ve 9. videosu) hep aynı varyanta düşüyordu (3-6 Aralık:
+    viralde hiç B açılışı yok, haberde 6 A'ya 13 B)."""
+    counts, _ = today_mix(items)
+    return counts.get(kind, 0), datetime.now(IST).date().toordinal()
 
 
-def outro_variant(items):
-    """Kapanış A/B testi (3 Aralık'tan beri): "abone ol" kapanışı var mı? Açılış testinden bağımsız olsun
-    diye günün sırasının ikili bölümüne bakar (0-1 var, 2-3 yok, 4-5 var...). Kanal verisinde izleyicinin
-    çoğu son 3 saniyede (kapanış) çıkıyor ve 196 videodan toplam 82 abone geldi; kapanışsız video hem
+def opening_variant(items, kind="haber"):
+    """Açılış A/B testi (3 Aralık'tan beri). A = ilk cümle en çarpıcı bilgiyi doğrudan söyler; B = ilk cümle
+    cevabı videoda verilen bir merak sorusu açar. Her türde sırayla değişir, günden güne kayar.
+    Video `acilis-a` / `acilis-b` etiketiyle yüklenir; ogren.py ikisini karşılaştırır."""
+    k, d = _ab_index(items, kind)
+    return "A" if (k + d) % 2 == 0 else "B"
+
+
+def outro_variant(items, kind="haber"):
+    """Kapanış A/B testi (3 Aralık'tan beri): "abone ol" kapanışı var mı? Açılıştan bağımsız olsun diye
+    ikişerli değişir (4 günde her türde açılış x kapanış dört kombinasyon eşit). Kanal verisinde izleyicinin
+    çoğu son 3 saniyede (kapanış) çıkıyor ve 186 videodan toplam 82 abone geldi; kapanışsız video hem
     kısalır hem başa sarıp tekrar oynar. Video kapanis-var / kapanis-yok etiketiyle yüklenir."""
-    return "var" if (today_count(items) // 2) % 2 == 0 else "yok"
+    k, d = _ab_index(items, kind)
+    return "var" if (k // 2 + d // 2) % 2 == 0 else "yok"
 
 
 def clean_title(t):
@@ -325,11 +337,11 @@ def main():
         left = ", ".join(f"{k} {max(0, mix[k] - counts.get(k, 0))}" for k in mix)
         print(f"Sıradaki video türü: {kind or 'yok (bugünkü videolar tamam)'}  (kalan: {left})")
         if kind:
-            ab = opening_variant(items)
+            ab = opening_variant(items, kind)
             print(f"Açılış (A/B testi): {ab} — " + ("ilk cümle en çarpıcı bilgiyi doğrudan söyler"
                   if ab == "A" else "ilk cümle cevabı videoda verilen bir merak sorusu açar")
                   + f'; senaryoya "acilis": "{ab}" yaz')
-            kp = outro_variant(items)
+            kp = outro_variant(items, kind)
             print(f"Kapanış (A/B testi): {kp} — " + ('"abone ol" kapanışı eklenir; senaryoya "kapanis": true yaz'
                   if kp == "var" else 'kapanış eklenmez, video son bilgiyle biter; senaryoya "kapanis": false yaz'))
         return

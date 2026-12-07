@@ -1,8 +1,21 @@
 {
   "_aciklama": "İzlenmeyi etkilemesi beklenen değişiklikler ve yayına girdikleri an (UTC). ogren.py her biri için önceki ve sonraki 7 günün videolarını karşılaştırır. Yeni bir değişiklik yayına girince buraya bir satır ekle.",
   "degisiklikler": [
-    ["Yeni şablon: açılış geçişi, kısa senaryo, merak açılışı", "2026-11-27T12:47:00Z"],
-    ["Net ilk kare: parlama yok, başlık ilk karede tam ve büyük", "2026-12-03T15:31:00Z"],
-    ["Kelime sınırı (haber 66, viral 58) ve kapanış A/B testi", "2026-12-03T17:00:00Z"]
+    [
+      "Yeni şablon: açılış geçişi, kısa senaryo, merak açılışı",
+      "2026-11-27T12:47:00Z"
+    ],
+    [
+      "Net ilk kare: parlama yok, başlık ilk karede tam ve büyük",
+      "2026-12-03T15:31:00Z"
+    ],
+    [
+      "Kelime sınırı (haber 66, viral 58) ve kapanış A/B testi",
+      "2026-12-03T17:00:00Z"
+    ],
+    [
+      "A/B atama türe göre dengelendi; kar günü 'okullar tatil mi?' önceliği",
+      "2026-12-07T10:30:00Z"
+    ]
   ]
 }

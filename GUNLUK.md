@@ -99,6 +99,24 @@ değerlendir, sonra web aramasıyla konuyu derinleştir ve doğrula. `viral.py` 
 ### 4A. Haber çalışması
 
 - Son 24-48 saatin en çok konuşulan, kanalda henüz işlenmemiş konusunu seç; son dakika gelişmeler önceliklidir.
+- **Kar ve fırtına günlerinde "okullar tatil mi?" en büyük fırsat (7 Aralık verisi):** "İstanbul'da 7
+  Aralık pazartesi okullar tatil mi? Kar alarmı" 24 saatte 24.588 izlenme ve 102 yorum aldı; kanalın
+  önceki en iyi videosu 2.650'ydi ve hiçbir video 3.000'i geçmemişti. Milyonlarca veli ve öğrenci
+  bu soruyu akşamdan ve sabah erkenden arıyor. Meteoroloji'nin kar, fırtına ya da sel uyarısı
+  olduğu günlerde:
+  - **Akşam çalışmaları (18-22):** "<İl>'de yarın (<gün, tarih>) okullar tatil mi?" Uyarı olan büyük
+    illerin (İstanbul, Ankara, İzmir, Bursa, Kocaeli, Konya, Kayseri, Erzurum...) her biri ayrı bir
+    arama kitlesidir: farklı iller için ayrı video olabilir, aynı il ve gün için yalnızca bir video.
+    Bir günde bu konudan en fazla 4 video; arka arkaya 3'ten fazla değil.
+  - **Karar açıklanınca** (valilikler genelde akşam ya da sabah 06-07 arasında açıklar): "<İl>'de
+    okullar tatil edildi" ya da "tatil yok" güncellemesi. Bu yeni gelişmedir, 48 saat kuralına
+    takılmaz.
+  - **Yalnızca resmi kaynak:** valilik, il milli eğitim müdürlüğü ya da MEB açıklaması ve
+    Meteoroloji uyarısı (saatleri ve bölgeleriyle). Karar yoksa "valilik henüz karar açıklamadı" de,
+    kararın genelde ne zaman ve nereden duyurulduğunu söyle; tahmin etme, "tatil olacak" deme. Yanlış
+    tatil haberi veliyi ve kanalı zor durumda bırakır.
+  - `yt_title` aranan sorunun kendisi, il ve tarih başta: "Ankara'da 8 Aralık salı okullar tatil
+    mi?" Açılış ve kapanış A/B kuralları yine geçerli.
 - Çeşitlilik: kanalın son 5 videosunda aynı kategoriden (GÜNDEM, EKONOMİ, SPOR, SİYASET, DÜNYA,
   TEKNOLOJİ, MAGAZİN, SAĞLIK, EĞİTİM, YAŞAM, BİLİM, KÜLTÜR) 3'ten fazla olmasın; denk gelirse
   bir sonraki en güçlü konuya geç.
