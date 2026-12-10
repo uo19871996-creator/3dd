@@ -12,6 +12,12 @@ Düzen: arka planda filmin bulanık ve koyulaştırılmış hâli; ortada film (
 2-5 kelimelik kanca; altta kelime kelime vurgulanan büyük altyazı (Shorts arayüzünün kapattığı alt
 kısmın üstünde); sonda 3 saniyelik "TAMAMI KANALDA" kartı. Satırlar (`--lines A-B`, script.json
 id'leri) cümle sınırında başlar ve biter: yarım cümle kalmaz.
+
+Dikey bölüm (10 Aralık'tan beri seri bu biçimde; BELGESEL.md): `--bolum` ile bütün satırlar
+(`--lines 1-SON`) 45-58 sn'lik bir bölüm olur; kapanış kartında sıradaki bölüm yazar:
+  python3 ../../tanitim.py --project . --bolum --lines 1-12 --hook "SOKAKLAR NASIL GÜVENE ALINIR" \
+      --series "YENİ NESİL SUÇ · BÖLÜM 4" --end-text "BÖLÜM 5 CUMA" \
+      --end-sub "Seri her cuma kanalımızda" --out out/bolum.mp4
 """
 import argparse
 import json
@@ -69,6 +75,9 @@ def main():
     ap.add_argument("--hook", required=True, help="üstteki 2-5 kelimelik kanca (büyük harfe çevrilir)")
     ap.add_argument("--series", default="", help="üstteki küçük kırmızı etiket, ör. 'YENİ NESİL SUÇ · BÖLÜM 2'")
     ap.add_argument("--end-text", default="TAMAMI KANALDA", help="kapanış kartının büyük yazısı")
+    ap.add_argument("--end-sub", default="Belgeselin tamamı kanalımızda", help="kapanış kartının alt satırı")
+    ap.add_argument("--bolum", action="store_true",
+                    help="dikey bölüm: süre denetimi 45-58 sn (tanıtımda 20-55 sn)")
     ap.add_argument("--video", default="out/film.mp4")
     ap.add_argument("--audio", default="audio/mix.m4a")
     ap.add_argument("--out", default="out/tanitim.mp4")
@@ -86,7 +95,10 @@ def main():
     t1 = segs[-1]["end"] + 0.45
     clip = t1 - t0
     total = clip + END
-    if not 20 <= clip <= 55:
+    if a.bolum and not 45 <= clip <= 58:
+        print(f"[uyarı] bölüm {clip:.1f} sn; 45-58 sn olmalı (kapanış kartıyla en fazla ~61 sn). "
+              "Senaryoyu kısalt ya da uzat ve yeniden seslendir.", flush=True)
+    elif not a.bolum and not 20 <= clip <= 55:
         print(f"[uyarı] seçilen bölüm {clip:.1f} sn; tanıtım için 30-50 sn önerilir", flush=True)
     caps = chunks(segs, t0, t1)
     res = Res(1.0, None, proj / "fonts" if (proj / "fonts").exists() else Path(__file__).parent / "fonts")
@@ -167,7 +179,7 @@ def main():
                 ss = 54
                 sw = text_width(res, a.series, ss, "label", 0.05)
                 draw_text(c, res, a.series, (W - sw) / 2, 1010, ss, "label", WHITE, u, 0.05)
-            sub = "Belgeselin tamamı kanalımızda"
+            sub = a.end_sub
             sw = text_width(res, sub, 44, "labelm")
             draw_text(c, res, sub, (W - sw) / 2, 1100, 44, "labelm", (210, 210, 215), u)
         enc.stdin.write(arr.tobytes())

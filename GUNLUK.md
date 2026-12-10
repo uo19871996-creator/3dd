@@ -5,8 +5,9 @@ Bu dosya, otomatik açılan oturumun izleyeceği adımlardır. Görev **İstanbu
 başka bir sayı söylüyorsa o kadar) üretip yükler. Günde 10'dan fazla yükleme yapılmaz: kanal
 verisinde günün 10. videosundan sonrakiler neredeyse hiç izlenmedi.
 Günlük karışım (kanal sahibinin isteği, 27 Kasım'dan beri): **7 haber + 3 viral** (`config.json` →
-`daily_mix`; 20-27 Kasım'da viral medyanı haberin yarısıydı: 458'e 918). Cuma günleri haftalık
-belgeselin dikey tanıtımı (`#fragman`) o günün viral hakkından birini kullanır.
+`daily_mix`; 20-27 Kasım'da viral medyanı haberin yarısıydı: 458'e 918). Haftalık belgesel
+10 Aralık'tan beri kendisi 1 dakikalık dikey bir bölüm (`#belgesel`, BELGESEL.md); ayrı tanıtımı
+yok ve günlük 10 videoya sayılmaz.
 - **Haber:** Türkiye'de şu an en çok konuşulan ve kanalda henüz işlenmemiş konu, kanalda en çok
   izlenen haber türlerine öncelik vererek.
 - **Viral:** ilgi çekici, bilgilendirici kısa video ("Dünyanın en...", "Neden...?", şaşırtıcı

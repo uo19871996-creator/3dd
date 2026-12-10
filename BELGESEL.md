@@ -6,10 +6,16 @@ kendiliğinden yayına girer**; kanal sahibi o zamana kadar YouTube Studio'da iz
 (istisnalar: bölüm 0 → "Yayın kuralı"). Shorts hattından (GUNLUK.md) bağımsızdır; Shorts'un günlük
 10 video sayımına girmez (`#belgesel`).
 
-Bölüm: **4 dakika** (3:40-4:30), yatay 1920x1080, belgesel tarzı (tek kamera, arşiv görselleri,
-rakam kartları, haritalar). **Konu: aşağıdaki güncel serinin sıradaki bölümü.** Seri bittiğinde ya da
-bölüm kurallara uygun yapılamıyorsa yedek konu: gerçek bir siber saldırı, sonuçları ve korunma
-önerileri ("SİBER OTOPSİ" serisi; bölüm 2'deki adaylar).
+Bölüm: **dikey, 1 dakikalık** (anlatım 45-58 sn + 3 sn kapanış kartı; 1080x1920 Shorts), belgesel
+tarzı (tek kamera, arşiv görselleri, rakam kartları, haritalar). Film motorla 16:9 çizilir, sonra
+`belgesel/tanitim.py --bolum` onu dikey Shorts düzenine çevirir: üstte seri etiketi ve kanca, ortada
+film, altta kelime kelime büyük altyazı, sonda "BÖLÜM N+1 CUMA" kartı. **Neden (10 Aralık, kanal
+sahibinin kararı):** 4 dakikalık yatay bölümler Shorts kanalında gösterilmedi (Bölüm 1-3: 5-15 günde
+8, 11 ve 14 izlenme), aynı düzendeki dikey tanıtım ise 868 izlenme aldı ve belgesele yalnızca 3 kişi
+geçti. İzleyici Shorts akışında; bölüm de orada olmalı.
+**Konu: aşağıdaki güncel serinin sıradaki bölümü.** Seri bittiğinde ya da bölüm kurallara uygun
+yapılamıyorsa yedek konu: gerçek bir siber saldırı, sonuçları ve korunma önerileri ("SİBER OTOPSİ"
+serisi; bölüm 2'deki adaylar).
 
 Motor: `belgesel/engine` (cinematic-film; MIT, github.com/Moh4696/cinematic-skill'den uyarlandı).
 Motorun kendi kılavuzu `belgesel/engine/SKILL.md` ve `belgesel/engine/references/*.md`; sahne
@@ -32,7 +38,8 @@ bedeli, devletin karşı hamlesi ve ailelerin ne yapabileceği**. Suçluyu deği
 | 6 | Sahte polis, sahte savcı | Telefon dolandırıcılığı çağrı merkezleri; yaşlıları koruma |
 
 **Sıradaki bölüm:** `python3 pipeline/upload.py --belgeseller` çıktısında "YENİ NESİL SUÇ Bölüm N"
-başlıklarına bak; sıradaki = en büyük N + 1 (hiç yoksa 1). 6 bölüm bittiyse yedek konuya geç.
+ve "YENİ NESİL SUÇ N" geçen başlıklara bak; sıradaki = en büyük N + 1 (hiç yoksa 1). 6 bölüm
+bittiyse yedek konuya geç. (Bölüm 1-3 yatay yayınlandı; dikey ilk bölüm 4.)
 
 **Yayın kuralı:** `yukleme.json`'da
 - Bölüm 1: `"privacy": "private"`, `publish_at` YOK (kanal sahibi izleyip kendisi yayına alır).
@@ -61,7 +68,7 @@ başlıklarına bak; sıradaki = en büyük N + 1 (hiç yoksa 1). 6 bölüm bitt
 - **Kaynak:** her rakam ve iddia için resmi açıklama (İçişleri, Adalet Bakanlığı, Emniyet,
   Jandarma, başsavcılık, TBMM, TÜİK) + **en az 2 ana akım yayın** (BBC Türkçe, DW Türkçe, TRT
   Haber, Anadolu Ajansı, büyük gazeteler). Çelişen rakamı kullanma. `kaynaklar.md`'ye yaz.
-- **Önleme bölümü:** aileler ve gençler için 3-4 somut adım (uyarı işaretleri: açıklanamayan
+- **Önleme bölümü:** aileler ve gençler için 2 somut adım (1 dakikada 3-4 adım sığmaz; uyarı işaretleri: açıklanamayan
   para/eşya, yeni ve gizli çevre, ikinci telefon/gizli uygulama, okuldan kopma; ne yapmalı:
   yargılamadan konuşmak, okul rehberlik servisi, resmi destek ve ihbar hatları). **Hat numaralarını
   resmi sitesinden doğrula** (ör. 112 Acil Çağrı; Aile ve Sosyal Hizmetler Bakanlığı ALO 183);
@@ -69,21 +76,24 @@ başlıklarına bak; sıradaki = en büyük N + 1 (hiç yoksa 1). 6 bölüm bitt
 - **Kapanış sorusu** örgüt ya da olay hakkında bilgi/yorum istemez; ör. "Sence bu çocukları en çok
   kim koruyabilir: aile mi, okul mu? Yaz."
 
-**Başlık:** `YENİ NESİL SUÇ Bölüm N: ...` (toplam en fazla 70 karakter; kanal sahibinin
-"SİBER OTOPSİ Bölüm 1: ..." biçimiyle aynı). Açıklamanın ilk satırı konu; sonda:
-"Bu video bilgilendirme ve farkındalık amaçlıdır. Kişilerin adı ve çocukların kimliği bilerek
-verilmemiştir; rakamlar resmi açıklamalardan alınmıştır." ve doğrulanmış destek/ihbar hatları.
+**Başlık:** önce konunun kendisi, sonda seri: `Sokaklar Güvende: Bir yılda kaç örgüt çökertildi? |
+YENİ NESİL SUÇ 4` (toplam en fazla 70 karakter; Shorts akışında ilk ~40 karakter görünür, o yüzden
+seri adı sonda). Açıklamanın ilk satırı "YENİ NESİL SUÇ Bölüm N: konu"; sonda: "Bu video
+bilgilendirme ve farkındalık amaçlıdır. Kişilerin adı ve çocukların kimliği bilerek verilmemiştir;
+rakamlar resmi açıklamalardan alınmıştır." ve doğrulanmış destek/ihbar hatları.
 
-**Akış (4 dk; bölüm 5'teki tablo yerine):**
+**Akış (dikey, ~55 sn; bölüm 5'teki tablo yerine):**
 
 | Süre | Bölüm |
 |---|---|
-| 0:00-0:20 | Soğuk açılış: resmi bir rakam ya da genel bir an, isimsiz ("Bir gece yarısı bir işyerinin camına mermi isabet ediyor. Tetiği çeken on altı yaşında.") |
-| 0:20-1:20 | Ne oluyor: olgu, resmi rakamlar, ne zamandan beri |
-| 1:20-2:20 | Nasıl işliyor ve neden gençler (genel; tarif yok): vaat edilen ile gerçek |
-| 2:20-3:00 | Bedel ve karşı hamle: cezalar, operasyonlar, aileler |
-| 3:00-3:50 | **Aileler ve gençler ne yapabilir?** 3-4 adım, her biri tek satır, ikon + kısa kart |
-| 3:50-4:10 | Kapanış: tek cümle + tek soru + abone ol |
+| 0:00-0:05 | Soğuk açılış: tek cümle, resmi bir rakam ya da genel bir an, isimsiz ("Bir gece yarısı bir işyerinin camına mermi isabet ediyor. Tetiği çeken on altı yaşında.") |
+| 0:05-0:20 | Ne oluyor: olgu ve 1-2 resmi rakam (kimin açıkladığıyla) |
+| 0:20-0:35 | Nasıl işliyor ve bedeli (genel; tarif yok): vaat edilen ile gerçek, ya da devletin karşı hamlesi |
+| 0:35-0:50 | **Aileler ve gençler ne yapabilir?** 2 adım + doğrulanmış 1 hat, her biri tek satır, ikon + kart |
+| 0:50-0:55 | Kapanış: tek soru ("Sence bu çocukları en çok kim koruyabilir: aile mi, okul mu? Yaz.") |
+
+Ardından araç 3 sn'lik "BÖLÜM N+1 CUMA" kartını ekler; "abone ol" satırı yazma (Shorts verisinde
+kapanış satırı izleyiciyi kaçırıyor; kart bu işi görür).
 
 **Ton:** heyecan = tempo, merak ve gerilim; eğlence ya da hayranlık değil. `narrate_el.py`'ye
 `--tone "[dramatic]"`; açılış ve gerilim satırlarına `"tone": "[tense]"`; önleme bölümündeki
@@ -98,7 +108,8 @@ para. Hemen başla." gibi; gerçek ilan metni, fiyat, kullanıcı adı yok); öl
 da `DeviceGrid` (ör. operasyon yapılan il sayısı). İkonlar: users, users-round,
 smartphone, message-circle, messages-square, gavel, scale, landmark, siren, shield, shield-check,
 banknote, house, school, hand-heart, handshake, eye, phone, megaphone, ear, triangle-alert.
-Küçük resim: karanlık şehir ya da telefon karesi + 2-4 kelime ("TETİKÇİ ÇOCUKLAR"); silah, yüz yok.
+Kanca (dikey düzende üstte bütün bölüm boyunca duran 2-5 kelime): başlıkla aynı vaadi taşısın
+("SOKAKLAR NASIL GÜVENE ALINIR"); silah, örgüt adı, yüz yok. Küçük resim gerekmez (Shorts).
 
 ## 1. Kurulum
 
@@ -168,16 +179,18 @@ dönüyor"), kısa ve vurucu cümleler kur, bölüm geçişlerinde merak bırak 
 "Ve ertesi gün…"), her bölümün sonunda bir sonrakine çeken bir soru ya da ters köşe koy. Satıra
 `"tone"` ile duygu etiketi verilebilir: varsayılan `[excited]`; gerilim için `[tense]`, ağır anlar için
 `[dramatic]` (etiket okunmaz, tonu belirler). Örnek: `belgesel/ornek-wannacry/script.json`.
-Toplam **520-600 kelime** (4 dakika; tempolu okumada 600'e yakın yaz). Akış:
+Toplam **95-110 kelime, 10-13 satır** (dikey bölüm; anlatım 45-58 sn: pilotta 75 kelime 41 sn
+sürdü). Her satır kısa, tek bilgi, tek kahraman: film telefonda küçük göründüğü için bir satırda
+birden fazla şey gösterme. Akış (yedek SİBER OTOPSİ konusu için; YENİ NESİL SUÇ'ta bölüm 0'daki
+akış geçerli):
 
 | Süre | Bölüm |
 |---|---|
-| 0:00-0:20 | Soğuk açılış: en çarpıcı an, tek cümleyle soru ("Bir cuma sabahı 150 ülkede ekranlar kilitlendi.") |
-| 0:20-1:30 | Ne oldu: tarih, ilk belirti, nasıl yayıldı (teknik tarif olmadan) |
-| 1:30-2:30 | Sonuçlar: etkilenenler, rakamlar, gerçek hayattaki karşılığı (hastane, akaryakıt, banka) |
-| 2:30-3:00 | Nasıl durdu, kim sorumlu tutuldu |
-| 3:00-3:50 | **"Bu tür saldırıdan nasıl korunursun?"** 3-4 öneri, her biri tek satır ve tek kart |
-| 3:50-4:10 | Kapanış: tek cümle ders + tek soru ("Sen hiç böyle bir mesaj aldın mı? Yaz.") + abone ol |
+| 0:00-0:05 | Soğuk açılış: en çarpıcı an, tek cümle ("Bir cuma sabahı 150 ülkede ekranlar kilitlendi.") |
+| 0:05-0:20 | Ne oldu: tarih, ilk belirti, nasıl yayıldı (teknik tarif olmadan) |
+| 0:20-0:35 | Sonuçlar: etkilenenler, 1-2 rakam, gerçek hayattaki karşılığı |
+| 0:35-0:50 | **"Nasıl korunursun?"** 2 öneri, her biri tek satır ve tek kart |
+| 0:50-0:55 | Kapanış: tek soru ("Sen hiç böyle bir mesaj aldın mı? Yaz."); "abone ol" yok |
 
 Kontrol: `python3 belgesel/engine/make_beats.py --project belgesel/projeler/SLUG` (uyarıları düzelt).
 
@@ -189,8 +202,9 @@ python3 belgesel/engine/build_narration.py --project belgesel/projeler/SLUG
 ```
 
 Brian (ElevenLabs, `config.json` → `belgesel_model`, tam model); okunuş sözlüğü uygulanır.
-YENİ NESİL SUÇ serisinde ilk komuta `--tone "[dramatic]"` ekle (bölüm 0, "Ton"). Süre
-3:40'ın altında ya da 4:30'un üstündeyse senaryoyu kısalt/uzat, yeniden seslendir.
+YENİ NESİL SUÇ serisinde ilk komuta `--tone "[dramatic]"` ekle (bölüm 0, "Ton"). Anlatım
+(`audio/timing.json`'daki son satırın bitişi) 45 sn'nin altında ya da 58 sn'nin üstündeyse
+senaryoyu uzat/kısalt ve yalnızca değişen satırları yeniden seslendir.
 
 ## 7. Görseller
 
@@ -217,11 +231,17 @@ olarak `belgesel/engine/extras.py` var (`from extras import Icon, Screen, Device
   (lock, shield-check, hospital, server, skull, mail-x, smartphone, key-round, refresh-cw, wifi-off,
   fuel, landmark, banknote, credit-card, cloud, users, siren, ...).
 - `Timeline(x, y, w, [(t, "TARİH", "olay"), ...], t_in)`, koyu harita: `GeoMap(doc.map(ad), K, look=SIBER)`.
-Her bölümde en az: **5 gerçek fotoğraf/belge** (Commons; kişi, kurum, yer, olayın gerçek haritası
+Her bölümde en az: **3 gerçek fotoğraf/belge** (Commons; kişi, kurum, yer, olayın gerçek haritası
 ya da belgesi; bulunamazsa sunucu, hastane, şehir gibi temsilî fotoğraf "TEMSİLÎ" etiketiyle),
-**1 harita**, **2 ekran canlandırması** (saldırıya uygun tür), **1 ölçek görseli** (DeviceGrid ya da
-sayaç) ve korunma bölümünde **her öneri için ikon + kısa kart**. Arka arkaya ikiden fazla satır
-yalnızca yazıdan oluşmasın; fotoğrafı büyük ve kameraya yakın kullan, üstüne ikon/ekran bindir.
+**1 harita ya da sayaç** (ölçek), **1 ekran canlandırması** (konuya uygun tür) ve önleme bölümünde
+**her adım için ikon + kısa kart**. Arka arkaya ikiden fazla satır yalnızca yazıdan oluşmasın;
+fotoğrafı büyük ve kameraya yakın kullan, üstüne ikon/ekran bindir.
+
+**Dikey düzen için (film 16:9 çizilir, telefonda 1080x608'lik bir şerit olarak görünür):** kamerayı
+yakın tut, her satırda kahraman kadrajın en az yarısını kaplasın; ekrana basılan yazı (`typed`, kart,
+sayaç) kare yüksekliğinin en az %8'i olsun (1080p'de ~90 px), yoksa telefonda okunmaz. Altyazıyı
+araç filmin altına basar: karelerdeki pembe çizgi kuralı dikey bölümde geçerli değil (`--probe`
+komutuna `--no-safe` ekleyip çizgiyi kapatabilirsin), ama önemli yazıyı yine de kadrajın ortasında tut.
 
 ```bash
 python3 belgesel/engine/render.py --project belgesel/projeler/SLUG --probe T1,T2,... --size 1280x720
@@ -233,7 +253,7 @@ Karelerdeki pembe kesikli çizginin altı **altyazı alanıdır** (alt %22; alty
 kart, sayaç, ikon etiketi ya da ekran yazısı o çizginin altına düşmesin (bölüm 1'de önleme
 kartlarının alt satırı altyazıyla çakıştı). Gerekirse kamerayı (`film.shot` y değeri) aşağı kaydır.
 
-## 9. Ses, render, küçük resim
+## 9. Ses, render ve dikey bölüm
 
 ```bash
 cd belgesel/projeler/SLUG
@@ -241,14 +261,20 @@ python3 ../../engine/render.py --project . --cues
 python3 ../../engine/build_sfx.py --project .
 python3 ../../engine/mix_soundtrack.py --project . --music ../../../assets/sounds/music/gergin-1.mp3 --music-eq-dip 3 --music-db -4
 python3 ../../engine/render.py --project . --size 1920x1080 --out out/film.mp4 --audio audio/mix.m4a
-python3 ../../engine/burn_captions.py --project . --video out/film.mp4 --audio audio/mix.m4a --style clean --out out/final.mp4
-python3 ../../thumbnail.py --project . --t SANIYE --text "2-4 KELİME" --small "KONU · YIL" --accent-word KELİME
+python3 ../../tanitim.py --project . --bolum --lines 1-SON --hook "2-5 KELİMELİK KANCA" \
+    --series "YENİ NESİL SUÇ · BÖLÜM N" --end-text "BÖLÜM N+1 CUMA" \
+    --end-sub "Seri her cuma kanalımızda" --out out/bolum.mp4
 cd ../../..
 ```
 
-Render 1080p'de 4 dakika için ~20-30 dk sürer; komutlara yeterli zaman aşımı ver. `final.mp4`'ten
-birkaç kare al ve bak. Müzik için `gergin-1` ya da `gergin-2` kullan (haftadan haftaya değiştir).
-Küçük resimde en çarpıcı karenin üstüne 2-4 kelime; başlıkla aynı vaadi taşısın.
+- `--lines 1-SON`: `script.json`'daki ilk ve son satırın id'si (bütün bölüm). Altyazı basılmamış
+  `out/film.mp4` kullanılır (`burn_captions.py` çalıştırma: altyazıyı `tanitim.py` filmin altına
+  büyük basar). Araç süre 45-58 sn dışındaysa uyarır: o zaman senaryoyu düzelt (bölüm 6).
+- Serinin son bölümünde `--end-text "SERİ BİTTİ"` ve `--end-sub "Bütün bölümler kanalımızda"`.
+- Render 1 dakika için ~5-8 dk sürer; komutlara yeterli zaman aşımı ver.
+- `out/bolum.mp4`'ten 4 kare al (1., 15., 35. sn ve son 2 sn) ve **bak**: kanca iki satırı aşmıyor
+  mu, filmdeki yazı telefonda okunur mu, altyazı taşıyor mu, kapanış kartı doğru bölümü mü yazıyor.
+- Müzik için `gergin-1` ya da `gergin-2` kullan (haftadan haftaya değiştir).
 
 ## 10. Yükle (gizli; cumartesi 12:00'de yayın ya da sahibin onayı)
 
@@ -256,26 +282,26 @@ Küçük resimde en çarpıcı karenin üstüne 2-4 kelime; başlıkla aynı vaa
 
 ```json
 {
-  "slug": "wannacry",
-  "video": "out/final.mp4",
-  "thumbnail": "out/thumbnail.png",
-  "yt_title": "WannaCry: 150 ülkeyi bir günde kilitleyen saldırı ve korunma yolları",
-  "description": "2017'de ... İlk iki cümlede konu ve anahtar kelimeler.",
-  "chapters": [[0, "Giriş"], [20, "Ne oldu?"], [90, "Sonuçlar"], [150, "Nasıl durdu?"], [180, "Nasıl korunursun?"]],
+  "slug": "sokaklar-guvende",
+  "video": "out/bolum.mp4",
+  "yt_title": "Sokaklar Güvende: Bir yılda kaç örgüt çökertildi? | YENİ NESİL SUÇ 4",
+  "description": "YENİ NESİL SUÇ Bölüm 4: Sokaklar Güvende. İkinci cümlede konu ve anahtar kelimeler.",
   "sources": ["https://...", "https://..."],
   "credits": ["Fotoğraf adı — yazar, lisans (bağlantı)"],
-  "tags": ["wannacry", "fidye yazılımı"],
-  "seri": "siber",
-  "publish_at": "2026-11-28T12:00:00"
+  "tags": ["yeni nesil suç", "..."],
+  "seri": "suc",
+  "publish_at": "2026-12-12T12:00:00"
 }
 ```
 
 Sahibin onayına bırakılacak bölümde `publish_at` yerine `"privacy": "private"` yaz (bölüm 0,
 "Yayın kuralı"): video gizli kalır, tarih konmaz.
 
-- `yt_title` en fazla 70 karakter; konu ilk 40 karakterde; tık tuzağı yok.
-- `chapters`: ilki 0, en az 3 bölüm, her biri en az 10 sn; sürelerini `audio/timing.json`'dan al.
+- `yt_title` en fazla 70 karakter; konu ilk 40 karakterde, seri adı ve numarası sonda; tık tuzağı yok.
+- `chapters` ve `thumbnail` yazma (Shorts'ta görünmez).
 - `publish_at`: bu haftanın cumartesisi 12:00 (İstanbul); "Yayın kuralı" aksini söylüyorsa yok.
+- Video dikey ve 3 dakikadan kısa olduğu için YouTube onu Shorts olarak yayınlar. Açıklamaya
+  `#belgesel` eklenir: günlük Shorts sayımına (10 video) girmez, `--belgeseller` listesinde görünür.
 - `seri`: `"suc"` (YENİ NESİL SUÇ) ya da `"siber"` (SİBER OTOPSİ); açıklama dipnotu ve varsayılan
   etiketler `config.json` → `belgesel_seriler`'den gelir (suç serisinde destek hatları ve sorumluluk notu).
 
@@ -283,19 +309,13 @@ Sahibin onayına bırakılacak bölümde `publish_at` yerine `"privacy": "privat
 python3 pipeline/upload.py --belgesel belgesel/projeler/SLUG/yukleme.json
 ```
 
-Küçük resim yüklenemezse (kanal doğrulaması) video yine yüklenir; raporda belirt.
+### 10b. Dikey tanıtım Shorts'u (fragman; artık üretilmiyor)
 
-### 10b. Dikey tanıtım Shorts'u (fragman; zorunlu)
-
-Kanal Shorts kanalı olarak tanındığı için yatay belgeseller neredeyse hiç gösterilmiyor (ilk iki
-bölüm 2-3 günde 1-21 izlenme). Her bölümden 30-50 saniyelik dikey bir tanıtım çıkar; izleyici oradan
-belgesele gider.
-
-**Karar kuralı (3 Aralık, kanal sahibinin onayı):** Bölüm 3 ("Haraç ve kurşunlama") tanıtımıyla
-birlikte çıkar. Belgesel yayına girdikten 7 gün sonra 100 izlenmenin altındaysa, pazartesi izlenme
-analizi seriyi 60 saniyelik dikey bölümlere (Shorts formatında, aynı güvenlik kurallarıyla) çevirmeyi
-önerir; geçiş kararı kanal sahibinindir. O zamana kadar format değişmez ve tanıtım her bölümde
-zorunludur.
+**10 Aralık'tan beri ayrı tanıtım YOK:** bölümün kendisi dikey Shorts. Geçmiş: Bölüm 3 4 dakikalık
+yatay belgesel olarak çıktı, 30-50 sn'lik tanıtımı 868 izlenme aldı, belgesel 5 günde 14'te kaldı;
+3 Aralık karar kuralı (7 günde 100 izlenme altı → dikey bölüm) işledi ve kanal sahibi dikeye geçişi
+onayladı. İzlenme analizi dikey bölümleri kanalın Shorts medyanıyla (~950-1.050) ve bu tanıtımla
+karşılaştırır. Aşağıdaki komutlar yalnızca ileride ayrı bir yatay belgesel yapılırsa kullanılır.
 
 ```bash
 cd belgesel/projeler/SLUG
@@ -336,6 +356,6 @@ belgeseli seç" diye hatırlat.
 
 ## 11. Rapor
 
-Commit ve push YAPMA. Son mesajda: konu (seri ve bölüm no), video bağlantısı (gizli; yayın zamanı ya
-da "sahibin onayını bekliyor"), tanıtım Shorts'unun bağlantısı ve "İlgili video" hatırlatması, süre, kullanılan kaynaklar, yayın yasağı kontrolünün sonucu,
-ElevenLabs kredisi, atlanan/sorunlu adımlar.
+Commit ve push YAPMA. Son mesajda: konu (seri ve bölüm no), dikey bölümün bağlantısı (gizli; yayın
+zamanı ya da "sahibin onayını bekliyor"), süre, kanca, kullanılan kaynaklar, yayın yasağı kontrolünün
+sonucu, ElevenLabs kredisi, atlanan/sorunlu adımlar.
