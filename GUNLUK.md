@@ -189,24 +189,25 @@ değerlendir, sonra web aramasıyla konuyu derinleştir ve doğrula. `viral.py` 
 
 Amaç: izleyiciyi ilk saniyede durduran, sonuna kadar izleten ve yorum yazdıran **ilgi çekici,
 bilgilendirici** bir video. Konuyu `out/viral.md` ile o an etkileşim alan konulardan seç.
-Günde yalnızca 3 viral var: **yalnızca aşağıdaki 1-3 türlerinden** seç (4. tür ancak çok güçlü
-bir aday varsa). Öncelik sırası, kendi kanalımızın viral verisine göre (27 Kasım: viral medyanı 458,
-haber medyanı 918; en iyi viraller haber kadar izlendi: dev mantar 962, kola kuyusu 1.119):
-1. **"Dünyanın en..." rekorlar ve uç örnekler, başlıkta rakamla:** "Kola kuyusu: Dünyanın en derin
-   deliği 12 kilometre" 1.119, "Grönland köpekbalığı: Yaklaşık 400 yıl yaşayan canlı" 963,
-   "Tabanca karidesi: Kıskacıyla 4.700 derece ısı üretiyor" 850 izlenme.
-2. **Doğru sanılan yanlışlar ve uç hayvanlar; tek canlı, tek çarpıcı rakam:** "Kutup ayısı aslında
-   beyaz değil: Derisi kapkara" 762 izlenme.
-3. **Gündemle bağlantılı viral:** "GTA 6: 13 yıllık bekleyiş ve rekor kıran rakamlar" 20 saatte 973.
-   `out/viral.md` trendlerinde ya da `out/gundem.md`'de Türkiye'de patlayan bir konu varsa (oyun,
-   film, dizi, spor, teknoloji) günde en az 1 viral bu türden olsun; yalnızca ana akım medyada da
-   haber olduysa ve bilgilendirici bir açıyla.
-4. **Ülkeler ve coğrafya, Türk izleyiciye bağlanarak:** Lihtenştayn 750, Vatikan 615. `map`
-   sahnesi (3D küre) kullan.
-Geri planda kalsın: nesnelerle ilgili "Neden?" soruları (golf topu 168, F klavye 280, uçak
-penceresi 388), hava/iklim rekorları (en yağmurlu yer 90), çarpıcı rakamı olmayan az bilinen
-canlılar (orman kurbağası 134). Dış araştırmada (20 Kasım) en çok sıçrayan türler de benzerdi:
-tuhaf hayvan davranışları, vizesiz ülkeler, "dünyanın en...".
+Günde yalnızca 3 viral var: **yalnızca aşağıdaki 1-3 türlerinden** seç. Öncelik sırası, kendi
+kanalımızın viral verisine göre (10 Aralık, son 21 gün, medyan izlenme ve ilk saniyede kaydırmayan
+oranı: gündem bağlantılı 990 ve %46 (n=12), rekorlar 985 ve %35 (n=23), hayvanlar 650 (n=13),
+ülkeler 502 (n=6), doğru sanılan yanlışlar 420 (n=5), uzay 232 (n=4)):
+1. **Gündemle bağlantılı viral (günde 1-2 viral bu türden):** "Marvel's Iron Man oyunu: 4 yıl
+   sonra ilk resmi fragman" 1.352, "Spider-Verse 3 ilk fragman: Vizyon 18 Haziran 2027" 1.042,
+   "Star Wars: Starfighter fragmanı 14 milyon izlendi" 1.027. `out/viral.md` trendlerinde ya da
+   `out/gundem.md`'de Türkiye'de konuşulan bir konu (oyun, film, dizi, spor, teknoloji, ünlü bir
+   eşyanın açık artırması) varsa önce bunu seç; yalnızca ana akım medyada da haber olduysa ve
+   bilgilendirici bir açıyla. Akıştaki izleyiciyi en az kaydıran tür bu.
+2. **"Dünyanın en..." rekorlar ve uç örnekler, başlıkta rakamla:** "Sultan Kösen: Dünyanın yaşayan
+   en uzun insanı 2,51 metre" 1.263, "Kola kuyusu: Dünyanın en derin deliği 12 kilometre" 1.119.
+3. **Hayvanlar ve canlılar, yalnızca tek canlı ve tek çarpıcı rakamla:** "Bombardıman böceği:
+   Düşmana 100 derece kaynar sprey sıkıyor" 999, "Grönland köpekbalığı: Yaklaşık 400 yıl yaşayan
+   canlı" 963. Çarpıcı rakamı olmayan az bilinen canlıları seçme (orman kurbağası 134).
+Geri planda kalsın (yalnızca çok güçlü bir aday varsa ve o gün 1-3'ten aday yoksa): doğru sanılan
+yanlışlar (medyan 420), ülkeler ve coğrafya (502; seçersen Türk izleyiciye bağla ve `map` sahnesi
+kullan), uzay ve gezegenler (232), nesnelerle ilgili "Neden?" soruları (430), hava/iklim
+rekorları (en yağmurlu yer 90).
 
 Kurallar:
 - Her çalışmada yeniden araştır: `out/viral.md`'deki güncel listeye ve web aramasına bak; aynı

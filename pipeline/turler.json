@@ -19,7 +19,7 @@
     ],
     [
       "Spor",
-      "\\bmaç|Galatasaray|Fenerbahçe|Beşiktaş|Trabzonspor|Süper Lig|Arda Güler|Alperen|Şengün|Lukaku|Salah|Milli Takım|Milliler|milli maç|Milli maç|EURO 20|FIFA|UEFA|Şampiyonlar Ligi|Uluslar|hakem|teknik direktör|transfer|\\bgol|Kenan Yıldız|Ronaldinho|Emre Mor|Volkan Demirel|Okan Buruk|Belözoğlu|spor\\b|[0-9]-[0-9] |penaltı|kadrodan|kadroya|derbi|[Ff]utbol|basketbol|voleybol|\\bNBA\\b|kurası|\\bkura\\b|madalya|kırmızı kart|Süper Kupa|Türkiye Kupası|maç sonucu|EURO 20|Osimhen|Icardi|Torreira"
+      "\\bmaç|Galatasaray|Fenerbahçe|Beşiktaş|Trabzonspor|Süper Lig|Arda Güler|Alperen|Şengün|Lukaku|Salah|Milli Takım|Milliler|milli maç|Milli maç|EURO 20|FIFA|UEFA|Şampiyonlar Ligi|Uluslar|hakem|teknik direktör|transfer|\\bgol|Kenan Yıldız|Ronaldinho|Emre Mor|Volkan Demirel|Okan Buruk|Belözoğlu|spor\\b|[0-9]-[0-9] |penaltı|kadrodan|kadroya|derbi|[Ff]utbol|basketbol|voleybol|\\bNBA\\b|kurası|\\bkura\\b|madalya|kırmızı kart|Süper Kupa|Türkiye Kupası|maç sonucu|EURO 20|Osimhen|Icardi|Torreira|[Dd]ünya şampiyon|[Dd]ünya ikincisi"
     ],
     [
       "Kaza, afet",
@@ -39,11 +39,11 @@
     ],
     [
       "Ekonomi, altın, piyasa",
-      "[Aa]ltın|Cari açık|[Bb]orsa|büyüme|Konut|enflasyon|\\bfaiz|\\bdolar|\\bFon\\b|\\bfon\\b|TMSF|BDDK|TÜİK|iflas"
+      "\\b[Aa]ltın|Cari açık|[Bb]orsa|büyüme|Konut|enflasyon|\\bfaiz|\\bdolar|\\bFon\\b|\\bfon\\b|TMSF|BDDK|TÜİK|iflas"
     ],
     [
       "İç siyaset ve yargı",
-      "Özgür Özel|YENİ Parti|AK Parti|CHP|MHP|\\bDEM\\b|Bahçeli|Erdoğan|İmamoğlu|[Kk]urultay|Valiler|TBMM|Sözcü|Altaylı|Can Atalay|AYM|istifa|\\bdava|tutuklandı|gözaltı|medyum|tutukla|ev hapsi|soruşturma|tahliye|yürütmeyi durdurma|başkanvekili|[Ss]eçim"
+      "Özgür Özel|YENİ Parti|AK Parti|CHP|MHP|\\bDEM\\b|Bahçeli|Erdoğan|İmamoğlu|[Kk]urultay|Valiler|TBMM|Sözcü|Altaylı|Can Atalay|AYM|istifa|\\bdava|tutuklandı|gözaltı|medyum|tutukla|ev hapsi|soruşturma|tahliye|yürütmeyi durdurma|başkanvekili|[Ss]eçim|Adalet Bakan|[Ee]ski .{0,25}Bakanı|Anayasa Mahkemesi"
     ],
     [
       "Dünya, dış politika",
@@ -51,7 +51,7 @@
     ],
     [
       "Teknoloji, bilim, oyun",
-      "Riemann|Voyager|NASA|Microsoft|Nvidia|Apple|iPhone|Google|yapay zek|GTA|[Kk]uantum|Bond|hızlı tren|Hızlı tren|peynir|uzay"
+      "Riemann|Voyager|NASA|Microsoft|Nvidia|Apple|iPhone|Google|yapay zek|GTA|[Kk]uantum|Bond|hızlı tren|Hızlı tren|peynir|uzay|sanısı|sanısını|hipotez|matematik"
     ]
   ],
   "viral": [
@@ -61,7 +61,7 @@
     ],
     [
       "Gündem bağlantılı viral",
-      "GTA|Avengers|Marvel|\\bfilm|\\bdizi\\b|\\bdizisi|\\boyun\\b|\\boyunu|Netflix|Doom|Silksong|Hollow Knight|Steam|PlayStation|Nintendo|Xbox|Star Wars|fragman|sinema|vizyon|Batman|Windows|iPhone"
+      "GTA|Avengers|Marvel|\\bfilm|\\bdizi\\b|\\bdizisi|\\boyun\\b|\\boyunu|Netflix|Doom|Silksong|Hollow Knight|Steam|PlayStation|Nintendo|Xbox|Star Wars|fragman|sinema|vizyon|Batman|Windows|iPhone|MH370|[Kk]ayıp uçak|açık artırma|müzayede|[Cc]eket"
     ],
     [
       "Rekorlar (Dünyanın en...)",
@@ -77,7 +77,7 @@
     ],
     [
       "Ülkeler ve coğrafya",
-      "ülke|\\bada\\b|Grönland|Vatikan|Lihtenştayn|mağara|\\bdeniz|göl|çukur|şehir|şelale|sınır|kasaba|\\bköy|Baarle|UNESCO|[Kk]ültür mirası"
+      "ülke|\\bada\\b|Grönland|Vatikan|Lihtenştayn|mağara|\\bdeniz|göl|çukur|şehir|şelale|sınır|kasaba|\\bköy|Baarle|UNESCO|[Kk]ültür mirası|\\bdağ\\b|\\bdağı\\b|Everest|yanardağ"
     ],
     [
       "Neden? soruları",
